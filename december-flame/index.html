@@ -79,168 +79,54 @@
       -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 100%);
     }
 
-    #embers-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      opacity: 0.72;
-    }
+    #embers-canvas { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0.72; }
+    .shell { position: relative; z-index: 2; max-width: 1020px; margin: 0 auto; padding: 0 20px; }
 
-    .shell {
-      position: relative;
-      z-index: 2;
-      max-width: 1020px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 20px 0 12px;
-      gap: 12px;
-    }
-
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 20px 0 12px; gap: 12px; }
     .brand-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 1.05rem;
-      padding: 6px 12px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      transition: border-color 0.2s, background 0.2s;
+      display: inline-flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none;
+      font-weight: 700; font-size: 1.05rem; padding: 6px 12px; border-radius: 12px;
+      border: 1px solid transparent; transition: border-color 0.2s, background 0.2s;
     }
-    .brand-link:hover {
-      border-color: var(--border);
-      background: rgba(255,255,255,0.04);
-    }
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--red), var(--blue));
-      box-shadow: 0 0 12px var(--red);
-    }
+    .brand-link:hover { border-color: var(--border); background: rgba(255,255,255,0.04); }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--red), var(--blue)); box-shadow: 0 0 12px var(--red); }
 
     .event-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: rgba(255, 30, 60, 0.1);
-      border: 1px solid rgba(255, 30, 60, 0.34);
-      color: #FDA4AF;
-      font-size: 0.84rem;
-      font-weight: 600;
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
+      background: rgba(255, 30, 60, 0.1); border: 1px solid rgba(255, 30, 60, 0.34); color: #FDA4AF;
+      font-size: 0.84rem; font-weight: 600;
     }
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--red);
-      box-shadow: 0 0 10px var(--red);
-      animation: pulse-dot 1.8s infinite;
-    }
-    @keyframes pulse-dot {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.45); opacity: 0.55; }
-    }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px var(--red); animation: pulse-dot 1.8s infinite; }
+    @keyframes pulse-dot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.55; } }
 
-    .hero {
-      padding: 24px 0 42px;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .hero-mascot-stage {
-      position: relative;
-      width: 230px;
-      height: 230px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 10px;
-    }
+    .hero { padding: 24px 0 42px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+    .hero-mascot-stage { position: relative; width: 230px; height: 230px; display: flex; align-items: center; justify-content: center; margin-bottom: 10px; }
     .mascot-aura {
-      position: absolute;
-      inset: 14px;
-      border-radius: 50%;
+      position: absolute; inset: 14px; border-radius: 50%;
       background: conic-gradient(from 0deg, rgba(255,30,60,0.42), rgba(29,107,255,0.45), rgba(255,30,60,0.42));
-      filter: blur(34px);
-      animation: aura-spin 8s linear infinite;
+      filter: blur(34px); animation: aura-spin 8s linear infinite;
     }
-    @keyframes aura-spin {
-      from { transform: rotate(0deg) scale(1); }
-      50% { transform: rotate(180deg) scale(1.08); }
-      to { transform: rotate(360deg) scale(1); }
-    }
-    .mascot-ring {
-      position: absolute;
-      inset: 10px;
-      border-radius: 50%;
-      border: 1px solid rgba(255,255,255,0.08);
-      box-shadow: inset 0 0 36px rgba(29, 107, 255, 0.14);
-    }
+    @keyframes aura-spin { from { transform: rotate(0deg) scale(1); } 50% { transform: rotate(180deg) scale(1.08); } to { transform: rotate(360deg) scale(1); } }
+    .mascot-ring { position: absolute; inset: 10px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.08); box-shadow: inset 0 0 36px rgba(29, 107, 255, 0.14); }
     .hero-mascot {
-      position: relative;
-      z-index: 2;
-      width: 196px;
-      height: 196px;
-      object-fit: contain;
+      position: relative; z-index: 2; width: 196px; height: 196px; object-fit: contain;
       filter: drop-shadow(0 12px 28px rgba(255, 30, 60, 0.36)) drop-shadow(0 -6px 20px rgba(29, 107, 255, 0.32));
-      animation: mascot-float 3.8s ease-in-out infinite;
-      user-select: none;
+      animation: mascot-float 3.8s ease-in-out infinite; user-select: none;
     }
-    @keyframes mascot-float {
-      0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
-      50% { transform: translateY(-9px) rotate(1.2deg); }
-    }
+    @keyframes mascot-float { 0%, 100% { transform: translateY(0px) rotate(-0.8deg); } 50% { transform: translateY(-9px) rotate(1.2deg); } }
 
     .en-kicker {
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
+      font-size: 0.85rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
       background: linear-gradient(90deg, var(--red), #A855F7, var(--blue-glow));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      margin: 4px 0 8px;
+      -webkit-background-clip: text; background-clip: text; color: transparent; margin: 4px 0 8px;
     }
-
-    .hero-title {
-      font-size: clamp(2.1rem, 5.4vw, 3.65rem);
-      font-weight: 700;
-      line-height: 1.18;
-      margin: 0 0 14px;
-      letter-spacing: -0.02em;
-    }
+    .hero-title { font-size: clamp(2.1rem, 5.4vw, 3.65rem); font-weight: 700; line-height: 1.18; margin: 0 0 14px; letter-spacing: -0.02em; }
     .hero-title .accent-red { color: var(--red); }
     .hero-title .accent-blue { color: var(--blue-glow); }
-
-    .hero-lead {
-      max-width: 620px;
-      font-size: 1.08rem;
-      line-height: 1.75;
-      color: var(--muted);
-      margin: 0 0 26px;
-    }
+    .hero-lead { max-width: 620px; font-size: 1.08rem; line-height: 1.75; color: var(--muted); margin: 0 0 26px; }
 
     .proverb-card {
-      position: relative;
-      width: 100%;
-      max-width: 760px;
-      margin: 0 auto 30px;
-      padding: 24px 28px;
+      position: relative; width: 100%; max-width: 760px; margin: 0 auto 30px; padding: 24px 28px;
       border-radius: var(--radius-lg);
       background: linear-gradient(135deg, rgba(255, 30, 60, 0.11) 0%, rgba(13, 16, 26, 0.92) 48%, rgba(29, 107, 255, 0.13) 100%);
       border: 1px solid rgba(255, 255, 255, 0.12);
@@ -248,156 +134,61 @@
       overflow: hidden;
     }
     .proverb-card::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      padding: 1.5px;
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
       background: linear-gradient(90deg, var(--red), rgba(255,255,255,0.08), var(--blue));
       -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      pointer-events: none;
+      -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none;
     }
-    .proverb-text {
-      font-family: 'Aref Ruqaa', 'IBM Plex Sans Arabic', serif;
-      font-size: clamp(1.38rem, 3.2vw, 2.05rem);
-      line-height: 1.7;
-      color: #FFFFFF;
-      margin: 0 0 8px;
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
-    }
-    .proverb-caption {
-      font-size: 0.86rem;
-      color: var(--muted);
-      font-weight: 500;
-    }
+    .proverb-text { font-family: 'Aref Ruqaa', 'IBM Plex Sans Arabic', serif; font-size: clamp(1.38rem, 3.2vw, 2.05rem); line-height: 1.7; color: #FFFFFF; margin: 0 0 8px; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5); }
+    .proverb-caption { font-size: 0.86rem; color: var(--muted); font-weight: 500; }
 
-    .actions-wrap {
-      width: 100%;
-      max-width: 760px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin: 0 auto 16px;
-    }
-
+    .actions-wrap { width: 100%; max-width: 760px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 0 auto 16px; }
     .cta-btn {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 18px 22px;
-      border-radius: 18px;
-      border: 1px solid transparent;
-      font-family: inherit;
-      cursor: pointer;
-      text-align: right;
-      text-decoration: none;
+      position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 18px 22px; border-radius: 18px; border: 1px solid transparent; font-family: inherit;
+      cursor: pointer; text-align: right; text-decoration: none;
       transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.2s ease, background 0.25s ease;
     }
     .cta-btn:active { transform: translateY(1px) scale(0.99); }
     .cta-btn:disabled { opacity: 0.65; cursor: not-allowed; }
 
-    .btn-join {
-      background: linear-gradient(135deg, var(--red) 0%, #C8102E 100%);
-      color: #FFFFFF;
-      box-shadow: 0 14px 36px rgba(255, 30, 60, 0.34), inset 0 1px 0 rgba(255,255,255,0.22);
-    }
-    .btn-join:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: 0 18px 44px rgba(255, 30, 60, 0.48), inset 0 1px 0 rgba(255,255,255,0.28);
-    }
-    .btn-join.is-joined {
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(13, 16, 26, 0.94) 100%);
-      border-color: rgba(16, 185, 129, 0.55);
-      box-shadow: 0 12px 32px rgba(16, 185, 129, 0.18);
-    }
-    .btn-join.is-joined:hover:not(:disabled) {
-      border-color: rgba(255, 30, 60, 0.6);
-      background: linear-gradient(135deg, rgba(255, 30, 60, 0.16) 0%, rgba(13, 16, 26, 0.96) 100%);
-      box-shadow: 0 12px 32px rgba(255, 30, 60, 0.24);
-    }
+    .btn-join { background: linear-gradient(135deg, var(--red) 0%, #C8102E 100%); color: #FFFFFF; box-shadow: 0 14px 36px rgba(255, 30, 60, 0.34), inset 0 1px 0 rgba(255,255,255,0.22); }
+    .btn-join:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 18px 44px rgba(255, 30, 60, 0.48), inset 0 1px 0 rgba(255,255,255,0.28); }
+    .btn-join.is-joined { background: linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(13, 16, 26, 0.94) 100%); border-color: rgba(16, 185, 129, 0.55); box-shadow: 0 12px 32px rgba(16, 185, 129, 0.18); }
+    .btn-join.is-joined:hover:not(:disabled) { border-color: rgba(255, 30, 60, 0.6); background: linear-gradient(135deg, rgba(255, 30, 60, 0.16) 0%, rgba(13, 16, 26, 0.96) 100%); }
 
-    .btn-download {
-      background: linear-gradient(135deg, rgba(29, 107, 255, 0.22) 0%, rgba(15, 23, 42, 0.92) 100%);
-      border-color: rgba(29, 107, 255, 0.55);
-      color: #FFFFFF;
-      box-shadow: 0 14px 36px rgba(29, 107, 255, 0.22), inset 0 1px 0 rgba(255,255,255,0.12);
-    }
-    .btn-download:hover:not(:disabled) {
-      transform: translateY(-2px);
-      border-color: var(--blue-glow);
-      background: linear-gradient(135deg, rgba(29, 107, 255, 0.34) 0%, rgba(15, 23, 42, 0.96) 100%);
-      box-shadow: 0 18px 44px rgba(29, 107, 255, 0.36);
-    }
+    .btn-download { background: linear-gradient(135deg, rgba(29, 107, 255, 0.22) 0%, rgba(15, 23, 42, 0.92) 100%); border-color: rgba(29, 107, 255, 0.55); color: #FFFFFF; box-shadow: 0 14px 36px rgba(29, 107, 255, 0.22), inset 0 1px 0 rgba(255,255,255,0.12); }
+    .btn-download:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--blue-glow); background: linear-gradient(135deg, rgba(29, 107, 255, 0.34) 0%, rgba(15, 23, 42, 0.96) 100%); box-shadow: 0 18px 44px rgba(29, 107, 255, 0.36); }
 
-    .bot-cta-wrap {
-      width: 100%;
-      max-width: 760px;
-      margin: 0 auto 28px;
-    }
+    .bot-cta-wrap { width: 100%; max-width: 760px; margin: 0 auto 28px; }
     .btn-bot-compete {
       width: 100%;
       background: linear-gradient(125deg, rgba(255, 30, 60, 0.16) 0%, rgba(15, 23, 42, 0.95) 45%, rgba(29, 107, 255, 0.22) 100%);
-      border: 1.5px solid rgba(56, 189, 248, 0.38);
-      color: #FFFFFF;
+      border: 1.5px solid rgba(56, 189, 248, 0.38); color: #FFFFFF;
       box-shadow: 0 14px 38px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
-    .btn-bot-compete:hover {
-      transform: translateY(-2px);
-      border-color: var(--blue-glow);
-      box-shadow: 0 18px 46px rgba(29, 107, 255, 0.28), 0 0 28px rgba(255, 30, 60, 0.18);
-    }
-    .bot-badge-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 10px 15px;
-      border-radius: 13px;
-      background: linear-gradient(90deg, var(--red), var(--blue));
-      color: #FFFFFF;
-      font-weight: 700;
-      font-size: 0.86rem;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
+    .btn-bot-compete:hover { transform: translateY(-2px); border-color: var(--blue-glow); box-shadow: 0 18px 46px rgba(29, 107, 255, 0.28), 0 0 28px rgba(255, 30, 60, 0.18); }
+    .bot-badge-pill { display: inline-flex; align-items: center; gap: 6px; padding: 10px 15px; border-radius: 13px; background: linear-gradient(90deg, var(--red), var(--blue)); color: #FFFFFF; font-weight: 700; font-size: 0.86rem; white-space: nowrap; flex-shrink: 0; }
 
     .cta-main { display: flex; flex-direction: column; gap: 3px; }
     .cta-label { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
     .cta-sub { font-size: 0.82rem; color: rgba(255, 255, 255, 0.78); line-height: 1.5; }
 
-    .counter-pill {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      min-width: 78px; padding: 8px 12px; border-radius: 13px;
-      background: rgba(0, 0, 0, 0.32); border: 1px solid rgba(255, 255, 255, 0.16); flex-shrink: 0;
-    }
+    .counter-pill { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 78px; padding: 8px 12px; border-radius: 13px; background: rgba(0, 0, 0, 0.32); border: 1px solid rgba(255, 255, 255, 0.16); flex-shrink: 0; }
     .counter-num { font-size: 1.35rem; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; transition: transform 0.22s ease; }
     .counter-num.pop { transform: scale(1.25); }
     .counter-unit { font-size: 0.72rem; color: rgba(255, 255, 255, 0.75); margin-top: 2px; }
 
-    .days-badge-pill {
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      min-width: 78px; padding: 8px 12px; border-radius: 13px;
-      background: rgba(29, 107, 255, 0.22); border: 1px solid rgba(56, 189, 248, 0.35); flex-shrink: 0;
-    }
+    .days-badge-pill { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 78px; padding: 8px 12px; border-radius: 13px; background: rgba(29, 107, 255, 0.22); border: 1px solid rgba(56, 189, 248, 0.35); flex-shrink: 0; }
     .days-badge-pill strong { font-size: 1.32rem; line-height: 1.1; color: var(--blue-glow); font-variant-numeric: tabular-nums; }
     .days-badge-pill span { font-size: 0.72rem; color: #BAE6FD; margin-top: 2px; }
 
-    .countdown-panel {
-      width: 100%; max-width: 760px; margin: 0 auto 36px; padding: 20px 24px;
-      border-radius: var(--radius-lg); background: var(--bg-card); border: 1px solid var(--border);
-      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    }
+    .countdown-panel { width: 100%; max-width: 760px; margin: 0 auto 36px; padding: 20px 24px; border-radius: var(--radius-lg); background: var(--bg-card); border: 1px solid var(--border); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
     .cd-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 16px; font-size: 0.9rem; color: var(--muted); }
     .cd-header strong { color: var(--text); }
     .cd-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
     .cd-box { background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 14px; padding: 14px 8px; text-align: center; }
-    .cd-val {
-      font-size: clamp(1.5rem, 3.8vw, 2.2rem); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1;
-      background: linear-gradient(180deg, #FFFFFF 20%, #CBD5E1 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
+    .cd-val { font-size: clamp(1.5rem, 3.8vw, 2.2rem); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; background: linear-gradient(180deg, #FFFFFF 20%, #CBD5E1 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
     .cd-lbl { font-size: 0.78rem; color: var(--muted); margin-top: 5px; }
     .progress-track { margin-top: 16px; height: 7px; border-radius: 999px; background: rgba(255,255,255,0.07); overflow: hidden; }
     .progress-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--blue), var(--red)); transition: width 0.8s ease; }
@@ -411,26 +202,14 @@
     .feat-card h3 { margin: 0 0 6px; font-size: 1rem; font-weight: 700; color: var(--text); }
     .feat-card p { margin: 0; font-size: 0.88rem; line-height: 1.65; color: var(--muted); }
 
-    .site-footer {
-      border-top: 1px solid var(--border); padding: 22px 0 34px; text-align: center;
-      color: var(--muted-2); font-size: 0.86rem; display: flex; flex-wrap: wrap;
-      align-items: center; justify-content: space-between; gap: 12px;
-    }
+    .site-footer { border-top: 1px solid var(--border); padding: 22px 0 34px; text-align: center; color: var(--muted-2); font-size: 0.86rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
     .site-footer a { color: var(--muted); text-decoration: none; }
     .site-footer a:hover { color: var(--text); }
 
-    .modal-backdrop {
-      position: fixed; inset: 0; z-index: 50; background: rgba(3, 5, 10, 0.82);
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-      display: none; align-items: center; justify-content: center; padding: 18px;
-    }
+    /* Modal */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(3, 5, 10, 0.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 18px; overflow-y: auto; }
     .modal-backdrop.open { display: flex; }
-
-    .modal-box {
-      width: 100%; max-width: 680px; background: #0D111C; border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 24px; padding: 26px; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75);
-      position: relative; animation: modal-in 0.22s ease;
-    }
+    .modal-box { width: 100%; max-width: 680px; max-height: 92vh; overflow-y: auto; background: #0D111C; border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 24px; padding: 24px; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.75); position: relative; animation: modal-in 0.22s ease; }
     @keyframes modal-in { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
     .modal-head h2 { margin: 0 0 6px; font-size: 1.35rem; }
@@ -438,45 +217,57 @@
     .modal-close { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border); background: rgba(255,255,255,0.04); color: var(--text); font-size: 1.2rem; cursor: pointer; flex-shrink: 0; }
     .modal-close:hover { background: rgba(255,255,255,0.1); }
 
-    .edition-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
-    .edition-card {
-      position: relative; border-radius: 18px; padding: 20px 18px; cursor: pointer; text-align: center;
-      border: 1.5px solid transparent; transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
-      display: flex; flex-direction: column; align-items: center; gap: 10px; font-family: inherit; color: var(--text);
-    }
+    .edition-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+    .edition-card { position: relative; border-radius: 18px; padding: 18px 16px; cursor: pointer; text-align: center; border: 1.5px solid transparent; transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease; display: flex; flex-direction: column; align-items: center; gap: 9px; font-family: inherit; color: var(--text); }
     .edition-card:hover { transform: translateY(-3px); }
-
     .edition-youth { background: linear-gradient(160deg, #090C16 0%, #14192B 60%, rgba(255,30,60,0.16) 100%); border-color: rgba(29, 107, 255, 0.45); }
     .edition-youth:hover { border-color: var(--red); box-shadow: 0 14px 34px rgba(255, 30, 60, 0.22); }
     .edition-fem { background: linear-gradient(160deg, #2D0A1B 0%, #4A112D 60%, rgba(244, 114, 182, 0.22) 100%); border-color: rgba(244, 114, 182, 0.45); }
     .edition-fem:hover { border-color: #F9A8D4; box-shadow: 0 14px 34px rgba(236, 72, 153, 0.28); }
-
-    .edition-img { width: 96px; height: 96px; object-fit: contain; }
-    .edition-title { font-size: 1.12rem; font-weight: 700; margin: 0; }
-    .edition-desc { font-size: 0.84rem; line-height: 1.6; color: rgba(255,255,255,0.78); margin: 0; }
+    .edition-img { width: 90px; height: 90px; object-fit: contain; }
+    .edition-title { font-size: 1.1rem; font-weight: 700; margin: 0; }
+    .edition-desc { font-size: 0.83rem; line-height: 1.6; color: rgba(255,255,255,0.78); margin: 0; }
     .swatch-row { display: flex; gap: 6px; margin-top: 2px; }
-    .swatch { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.4); }
-    .edition-cta { margin-top: 6px; width: 100%; padding: 10px 14px; border-radius: 11px; font-weight: 700; font-size: 0.9rem; }
+    .swatch { width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,0.4); }
+    .edition-cta { margin-top: 4px; width: 100%; padding: 10px 14px; border-radius: 11px; font-weight: 700; font-size: 0.9rem; }
     .edition-youth .edition-cta { background: linear-gradient(90deg, var(--red), var(--blue)); color: #fff; }
     .edition-fem .edition-cta { background: linear-gradient(90deg, #DB2777, #F59E0B); color: #fff; }
+
+    /* More: University Majors Expandable Section */
+    .more-majors-btn {
+      width: 100%; padding: 13px 16px; border-radius: 14px;
+      border: 1px dashed rgba(56, 189, 248, 0.42);
+      background: rgba(29, 107, 255, 0.08);
+      color: #E0F2FE; font-family: inherit; font-size: 0.94rem; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.2s, border-color 0.2s;
+      margin-bottom: 10px;
+    }
+    .more-majors-btn:hover { background: rgba(29, 107, 255, 0.16); border-color: var(--blue-glow); }
+    .more-majors-arrow { transition: transform 0.22s ease; }
+    .more-majors-btn.open .more-majors-arrow { transform: rotate(180deg); }
+
+    .majors-drawer { display: none; margin-bottom: 12px; }
+    .majors-drawer.open { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .major-pill-btn {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 11px 13px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.035); color: var(--text); font-family: inherit;
+      font-size: 0.88rem; font-weight: 600; cursor: pointer; text-align: right;
+      transition: transform 0.15s ease, border-color 0.2s, background 0.2s;
+    }
+    .major-pill-btn:hover { transform: translateY(-1px); background: rgba(255,255,255,0.08); border-color: var(--blue-glow); }
+    .major-dot { width: 11px; height: 11px; border-radius: 50%; flex-shrink: 0; border: 1.5px solid rgba(255,255,255,0.4); }
+
     .modal-status { min-height: 22px; text-align: center; font-size: 0.88rem; color: var(--blue-glow); }
 
-    .toast {
-      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(90px); z-index: 60;
-      padding: 12px 20px; border-radius: 14px; background: #111827; border: 1px solid rgba(255,255,255,0.16);
-      color: #fff; font-size: 0.92rem; font-weight: 600; box-shadow: 0 18px 40px rgba(0,0,0,0.6);
-      opacity: 0; transition: transform 0.28s ease, opacity 0.28s ease; pointer-events: none;
-    }
+    .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(90px); z-index: 60; padding: 12px 20px; border-radius: 14px; background: #111827; border: 1px solid rgba(255,255,255,0.16); color: #fff; font-size: 0.92rem; font-weight: 600; box-shadow: 0 18px 40px rgba(0,0,0,0.6); opacity: 0; transition: transform 0.28s ease, opacity 0.28s ease; pointer-events: none; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .ended-banner {
-      display: none; width: 100%; max-width: 760px; margin: 0 auto 24px; padding: 16px 20px;
-      border-radius: 16px; background: rgba(255, 30, 60, 0.14); border: 1px solid rgba(255, 30, 60, 0.4);
-      color: #FECDD3; font-weight: 600;
-    }
+    .ended-banner { display: none; width: 100%; max-width: 760px; margin: 0 auto 24px; padding: 16px 20px; border-radius: 16px; background: rgba(255, 30, 60, 0.14); border: 1px solid rgba(255, 30, 60, 0.4); color: #FECDD3; font-weight: 600; }
 
     @media (max-width: 720px) {
-      .actions-wrap, .edition-grid, .features-grid { grid-template-columns: 1fr; }
+      .actions-wrap, .edition-grid, .features-grid, .majors-drawer.open { grid-template-columns: 1fr; }
       .btn-bot-compete { flex-direction: column; align-items: stretch; text-align: center; }
       .btn-bot-compete .cta-label { justify-content: center; }
       .bot-badge-pill { justify-content: center; }
@@ -548,7 +339,7 @@
         <button type="button" class="cta-btn btn-download" id="btn-open-download">
           <div class="cta-main">
             <span class="cta-label">تحميل دفتر التحدي 📥</span>
-            <span class="cta-sub">طابع العزيمة أو طابع الإشراقة — جاهز للطباعة</span>
+            <span class="cta-sub">طابع العزيمة، الإشراقة، أو حسب تخصصك</span>
           </div>
           <div class="days-badge-pill">
             <strong id="remaining-days-badge">--</strong>
@@ -591,8 +382,8 @@
         </article>
         <article class="feat-card">
           <div class="feat-icon blue">🎨</div>
-          <h3>طابعان مختلفان بالكامل</h3>
-          <p>اختر بين طابع العزيمة الجريء (أسود × أحمر × أزرق) أو طابع الإشراقة الدافئ (عنابي × وردي مخملي × ذهبي).</p>
+          <h3>طوابع عامة وتخصصات جامعية</h3>
+          <p>اختر بين طابع العزيمة أو الإشراقة، أو افتح «المزيد» لتحميل دفتر ملوّن بالكامل باسم وشخصية تخصصك الجامعي.</p>
         </article>
         <article class="feat-card">
           <div class="feat-icon mix">✨</div>
@@ -644,6 +435,24 @@
         </button>
       </div>
 
+      <button type="button" class="more-majors-btn" id="btn-toggle-majors" aria-expanded="false">
+        <span>🎓 المزيد: دفاتر ملوّنة حسب تخصصك الجامعي (10 تخصصات)</span>
+        <span class="more-majors-arrow">▾</span>
+      </button>
+
+      <div class="majors-drawer" id="majors-drawer">
+        <button type="button" class="major-pill-btn" data-edition="med"><span>🩺 الطب البشري</span><span class="major-dot" style="background:#0EA5E9"></span></button>
+        <button type="button" class="major-pill-btn" data-edition="dent"><span>🦷 طب الأسنان</span><span class="major-dot" style="background:#14B8A6"></span></button>
+        <button type="button" class="major-pill-btn" data-edition="pharm"><span>💊 الصيدلة</span><span class="major-dot" style="background:#10B981"></span></button>
+        <button type="button" class="major-pill-btn" data-edition="eng"><span>🏗️ الهندسة</span><span class="major-dot" style="background:#F97316"></span></button>
+        <button type="button" class="major-pill-btn" data-edition="cs"><span>💻 المعلوماتية والبرمجة</span><span class="major-dot" style="background:#7C3AED"></span></button>
+        <button type="button" class="major-pill-btn" data-edition="law"><span>⚖️ الحقوق</span><span class="major-dot" style="background:#B45309"></span></button>
+        <button type="button" class="major-pill-btn" data-edition="econ"><span>📈 الاقتصاد والأعمال</span><span class="major-dot" style="background:#059669"></span></button>
+        <button type="button" class="major-pill-btn" data-edition="sci"><span>🔬 العلوم الأساسية</span><span class="major-dot" style="background:#8B5CF6"></span></button>
+        <button type="button" class="major-pill-btn" data-edition="arts"><span>📚 الآداب والتربية واللغات</span><span class="major-dot" style="background:#D97706"></span></button>
+        <button type="button" class="major-pill-btn" data-edition="bac"><span>🎓 البكالوريا</span><span class="major-dot" style="background:#FF1E3C"></span></button>
+      </div>
+
       <div class="modal-status" id="modal-status"></div>
     </div>
   </div>
@@ -661,8 +470,8 @@
     const STORAGE_TOKEN_KEY = 'df2026_participant_token';
     const STORAGE_JOINED_KEY = 'df2026_is_joined';
 
-    const FALLBACK_HERO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="yg1" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#991B1B"/><stop offset="55%" stop-color="#FF1E3C"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient></defs><ellipse cx="100" cy="182" rx="46" ry="8" fill="#1D6BFF" opacity="0.28"/><path d="M100 14 C122 44 156 62 152 114 C150 152 128 174 100 174 C72 174 50 152 48 114 C44 62 78 44 100 14 Z" fill="url(#yg1)" stroke="#0B0E17" stroke-width="5"/><path d="M100 36 C114 58 134 74 132 112 C130 138 116 154 100 154 C84 154 70 138 68 112 C66 74 86 58 100 36 Z" fill="#FF1E3C" opacity="0.9"/><path d="M74 114 L92 122 M126 114 L108 122" stroke="#0B0E17" stroke-width="6" stroke-linecap="round"/><circle cx="83" cy="126" r="7.5" fill="#FFFFFF"/><circle cx="84" cy="126" r="4" fill="#1D6BFF"/><circle cx="117" cy="126" r="7.5" fill="#FFFFFF"/><circle cx="116" cy="126" r="4" fill="#1D6BFF"/><path d="M88 146 Q100 139 112 146" fill="none" stroke="#0B0E17" stroke-width="5" stroke-linecap="round"/><circle cx="44" cy="70" r="5" fill="#38BDF8"/><circle cx="158" cy="64" r="4.5" fill="#FF1E3C"/><circle cx="144" cy="36" r="3.5" fill="#38BDF8"/></svg>');
-    const FALLBACK_FEM = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="fg1" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#BE185D"/><stop offset="55%" stop-color="#FB7185"/><stop offset="100%" stop-color="#FDE68A"/></linearGradient></defs><ellipse cx="100" cy="182" rx="44" ry="8" fill="#F472B6" opacity="0.28"/><path d="M100 18 C122 48 152 68 148 116 C146 152 126 172 100 172 C74 172 54 152 52 116 C48 68 78 48 100 18 Z" fill="url(#fg1)" stroke="#881337" stroke-width="4.5"/><circle cx="82" cy="122" r="8" fill="#4C0519"/><circle cx="84" cy="119" r="3" fill="#FEF08A"/><circle cx="118" cy="122" r="8" fill="#4C0519"/><circle cx="120" cy="119" r="3" fill="#FEF08A"/><ellipse cx="70" cy="134" rx="7" ry="4" fill="#F43F5E" opacity="0.45"/><ellipse cx="130" cy="134" rx="7" ry="4" fill="#F43F5E" opacity="0.45"/><path d="M90 138 Q100 148 110 138" fill="none" stroke="#4C0519" stroke-width="4.5" stroke-linecap="round"/><path d="M44 66 L48 76 L58 80 L48 84 L44 94 L40 84 L30 80 L40 76 Z" fill="#FBBF24"/><path d="M156 54 L159 62 L167 65 L159 68 L156 76 L153 68 L145 65 L153 62 Z" fill="#FBBF24"/></svg>');
+    const FALLBACK_HERO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="yg1" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#991B1B"/><stop offset="55%" stop-color="#FF1E3C"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient></defs><ellipse cx="100" cy="182" rx="46" ry="8" fill="#1D6BFF" opacity="0.28"/><path d="M100 14 C122 44 156 62 152 114 C150 152 128 174 100 174 C72 174 50 152 48 114 C44 62 78 44 100 14 Z" fill="url(#yg1)" stroke="#0B0E17" stroke-width="5"/><circle cx="83" cy="126" r="7.5" fill="#FFFFFF"/><circle cx="117" cy="126" r="7.5" fill="#FFFFFF"/></svg>');
+    const FALLBACK_FEM = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="fg1" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#BE185D"/><stop offset="55%" stop-color="#FB7185"/><stop offset="100%" stop-color="#FDE68A"/></linearGradient></defs><path d="M100 18 C122 48 152 68 148 116 C146 152 126 172 100 172 C74 172 54 152 52 116 C48 68 78 48 100 18 Z" fill="url(#fg1)" stroke="#881337" stroke-width="4.5"/></svg>');
 
     const rawS = window.DF_SPRITES || {};
     const S = {
@@ -688,20 +497,12 @@
 
     function getChallengeDateInfo() {
       const now = new Date();
-      const year = now.getFullYear();
-      const month = now.getMonth();
-      const day = now.getDate();
+      const year = now.getFullYear(), month = now.getMonth(), day = now.getDate();
       const ended = now > EVENT_END;
-      let startDay = 1;
-      let remainingDays = 31;
-
-      if (ended) {
-        remainingDays = 0;
-        startDay = 31;
-      } else if (year === 2026 && month === 11) {
-        startDay = Math.min(31, Math.max(1, day));
-        remainingDays = 31 - startDay + 1;
-      } else {
+      let startDay = 1, remainingDays = 31;
+      if (ended) { remainingDays = 0; startDay = 31; }
+      else if (year === 2026 && month === 11) { startDay = Math.min(31, Math.max(1, day)); remainingDays = 31 - startDay + 1; }
+      else {
         const daysInMonth = new Date(year, month + 1, 0).getDate();
         remainingDays = Math.min(31, daysInMonth - day + 1);
         startDay = Math.max(1, 32 - remainingDays);
@@ -719,9 +520,7 @@
         todayLbl.textContent = new Intl.DateTimeFormat('ar-EG', {
           weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
         }).format(now);
-      } catch (_) {
-        todayLbl.textContent = 'ديسمبر 2026';
-      }
+      } catch (_) { todayLbl.textContent = 'ديسمبر 2026'; }
 
       if (ended) {
         ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => document.getElementById(id).textContent = '00');
@@ -810,7 +609,6 @@
         const count = await rpcCall('december_flame_get_count', {});
         renderJoinState(Number(count));
       } catch (err) {
-        console.warn('Count load failed:', err);
         if (countEl.textContent === '—') countEl.textContent = '0';
       }
     })();
@@ -835,7 +633,6 @@
           showToast('تم تسجيل انسحابك من التحدي. يمكنك العودة في أي وقت.');
         }
       } catch (err) {
-        console.error(err);
         showToast('تعذّر الاتصال بالخادم حالياً، جرّب مرة أخرى.');
       } finally {
         isBusy = false;
@@ -846,10 +643,21 @@
     const PDF_PATHS = {
       youth: 'assets/December-Flame-2026-Youth.pdf?v=2',
       feminine: 'assets/December-Flame-2026-Feminine.pdf?v=2',
+      med: 'assets/majors/December-Flame-2026-med.pdf',
+      dent: 'assets/majors/December-Flame-2026-dent.pdf',
+      pharm: 'assets/majors/December-Flame-2026-pharm.pdf',
+      eng: 'assets/majors/December-Flame-2026-eng.pdf',
+      cs: 'assets/majors/December-Flame-2026-cs.pdf',
+      law: 'assets/majors/December-Flame-2026-law.pdf',
+      econ: 'assets/majors/December-Flame-2026-econ.pdf',
+      sci: 'assets/majors/December-Flame-2026-sci.pdf',
+      arts: 'assets/majors/December-Flame-2026-arts.pdf',
+      bac: 'assets/majors/December-Flame-2026-bac.pdf',
     };
-    const pdfCache = { youth: null, feminine: null };
+    const pdfCache = {};
 
     function prefetchPdf(edition) {
+      if (!PDF_PATHS[edition]) return Promise.resolve(null);
       if (pdfCache[edition]) return pdfCache[edition];
       pdfCache[edition] = fetch(PDF_PATHS[edition])
         .then(r => (r.ok ? r.arrayBuffer() : null))
@@ -857,280 +665,9 @@
       return pdfCache[edition];
     }
 
-    function prefetchBothPdfs() {
+    function prefetchPrimaryPdfs() {
       prefetchPdf('youth');
       prefetchPdf('feminine');
-    }
-
-    const WEEKDAYS_AR = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-
-    const YOUTH_DAYS = [
-      [0, 'أفضل وقت لزراعة شجرة كان قبل عشرين عاماً، وثاني أفضل وقت هو الآن. ابدأ اليوم ولا تؤجّل.'],
-      [3, 'لا تنتظر الحماس ليتحرك؛ الحماس يأتي بعد أول عشر دقائق من التنفيذ الحقيقي.'],
-      [2, 'الخطوة الصغيرة التي تنجزها اليوم أقوى من الخطة المثالية التي تبقى في رأسك.'],
-      [4, 'التركيز العميق لساعة واحدة يساوي يوماً كاملاً من التشتت. أغلق الإشعارات وابدأ.'],
-      [3, 'الانضباط هو أن تفعل ما وعدت به نفسك، حتى حين يختفي الشعور بالرغبة.'],
-      [5, 'الأيام الثقيلة هي التي تصنع الفارق؛ من يصمد في يومه الصعب يربح الشهر كله.'],
-      [1, 'أسبوع أول يُبنى بالحركة لا بالأعذار. احتفل بالتزامك وواصل الدفع للأمام.'],
-      [2, 'السرعة لا تعني العجلة، بل تعني ألا تتوقف عند كل عقبة صغيرة في طريقك.'],
-      [3, 'لا تفاوض عقلك على عاداتك الأساسية؛ القرار الذي حسمته صباحاً لا يُناقش مساءً.'],
-      [4, 'رتّب أولوياتك بوضوح: ثلاثة أهداف منجَزة خير من عشر مهام مفتوحة بلا نهاية.'],
-      [2, 'الزخم صديق الملتزمين؛ كل يوم تُتمّه يجعل اليوم التالي أسهل وأثبت.'],
-      [5, 'إن تعبت خذ نفساً عميقاً، لكن لا تطفئ الشرارة. القليل المستمر يهزم الكثير المنقطع.'],
-      [3, 'أنت لست بحاجة إلى ظروف مثالية؛ أنت بحاجة إلى قرار حاسم وبداية فورية.'],
-      [1, 'نصف الطريق يقترب! تذكّر لماذا بدأت هذا التحدي في ديسمبر وكم ستفخر بنفسك لاحقاً.'],
-      [4, 'اجعل يومك هادئاً في تخطيطه، حاسماً في تنفيذه. الضجيج لا يصنع الإنجاز.'],
-      [3, 'منتصف الشهر هو اختبار المعدن الحقيقي؛ هنا يتوقف المترددون ويستمر الأبطال.'],
-      [2, 'أنجز أصعب مهمة في أول اليوم، وستشعر أن بقية ساعاتك تعمل لصالحك.'],
-      [5, 'حتى لو تعثرت بالأمس، اليوم صفحة بيضاء تماماً. العودة السريعة هي مهارة الأقوياء.'],
-      [4, 'راقب أين تذهب ساعاتك؛ وقتك هو رأس مالك الحقيقي في الأيام المتبقية من 2026.'],
-      [3, 'كل ساعة تقضيها في بناء نفسك اليوم، ستشكرك عليها نسختك القادمة في 2027.'],
-      [1, 'عشرون يوماً مضت من الشهر! انظر إلى تراكم خطواتك واصنع منها دافعاً أقوى.'],
-      [2, 'ارفع وتيرة التركيز؛ العشرة أيام الأخيرة من السنة تُحسم بالثبات لا بالصدفة.'],
-      [3, 'لا تسمح لصوت التسويف أن يسرق نهاية عامك. أنهِ 2026 كما يليق بطموحك.'],
-      [5, 'الإرهاق مؤقت، لكن فخر أنك لم تستسلم يبقى معك طوال العام القادم.'],
-      [4, 'توقف لدقائق، راجع ما أنجزت، احذف ما يشتتك، وركّز على ما يصنع الأثر الأكبر.'],
-      [2, 'خمسة أيام على خط النهاية؛ اضغط بثبات، ولا تبطئ قبل أن تعبر الحاجز.'],
-      [3, 'القوة ليست في البدايات الصاخبة، بل في الخواتيم المتماسكة التي تثبت فيها حتى الآخر.'],
-      [1, 'أوشكت على إتمام التحدي! كل التزام صغير صنعته هذا الشهر أصبح جزءاً من هويتك.'],
-      [4, 'استعد للعام الجديد بعقل صافٍ وعادات راسخة؛ أنت تدخل 2027 وأنت جاهز بالفعل.'],
-      [3, 'يوم قبل الأخير: لا تترك شيئاً معلقاً. أغلق مهامك بقوة واصنع ختاماً يُحكى عنه.'],
-      [1, 'فعلتها! أنهيت 2026 بشعلة لم تنطفئ. هذه ليست النهاية، بل انطلاقة نسختك الأقوى في 2027.'],
-    ];
-
-    const FEM_DAYS = [
-      [0, 'أفضل وقت لزراعة شجرة كان قبل عشرين عاماً، وثاني أفضل وقت هو الآن. أهلاً ببدايتك الجديدة.'],
-      [3, 'في داخلك طاقة هادئة قادرة على صنع المعجزات حين تمنحينها الثقة والوقت.'],
-      [2, 'خطواتك اللطيفة والمستمرة تصنع أجمل التحولات؛ لا تستهيني بأثر يوم واحد منظم.'],
-      [4, 'السكينة والوضوح هما سر الإنجاز الحقيقي؛ تنفّسي بعمق وابدئي بأهم ما لديكِ.'],
-      [0, 'كوني صديقةً لنفسكِ في هذه الرحلة؛ شجّعيها على كل خطوة صغيرة تُنجزها بصدق.'],
-      [5, 'لا بأس إن كان اليوم بطيئاً؛ حتى الشرارة الهادئة تُضيء العتمة حين تحافظين عليها.'],
-      [1, 'احتفلي بأسبوعكِ الأول! التزامكِ الصادق مع نفسكِ هو أجمل هدية تقدمينها لروحكِ.'],
-      [3, 'تخيّلي ملامحكِ في نهاية العام وأنتِ راضية عن كل خطوة زرعتِها هذا الشهر.'],
-      [2, 'تحرّكي بخفّة وثقة نحو أهدافكِ؛ الإنجاز لا يحتاج قسوة، بل يحتاج استمرارية دافئة.'],
-      [4, 'اختاري اليوم ثلاث أولويات فقط، وأعطيها حضوركِ الكامل بحب وإتقان.'],
-      [1, 'كل عادة جميلة تلتزمين بها اليوم هي زهرة ستتفتح لكِ في أيام 2027.'],
-      [5, 'عندما تشعرين بالتعب، استريحي قليلاً لكن لا تتخلي عن حلمكِ. أنتِ تستحقين الوصول.'],
-      [3, 'انظري حولكِ بعين الامتنان؛ القلب الممتن يرى الفرص حيث يرى الآخرون العقبات.'],
-      [2, 'اقتربتِ من منتصف الشهر بخطى واثقة! استمري، فنوركِ يزداد وضوحاً كل يوم.'],
-      [4, 'حافظي على صفاء وقتكِ وطاقتكِ؛ لستِ مضطرة لإرضاء كل شيء، ركّزي على ما يهمكِ حقاً.'],
-      [0, 'نصف ديسمبر بين يديكِ الآن؛ لحظة رائعة لتجديد النية ومواصلة الرحلة بحب.'],
-      [3, 'الإلهام يزوركِ حين تبدئين بالعمل؛ افتحي صفحتكِ اليوم وسترين كيف تتدفق الأفكار.'],
-      [5, 'إن فاتكِ إنجاز بالأمس فسامحي نفسكِ بلطف وابدئي من جديد اليوم؛ اللطف يصنع الاستمرار.'],
-      [4, 'أنتِ تبنين نسخة أكثر توازناً وهدوءاً وقوة من نفسكِ مع كل يوم يمر.'],
-      [2, 'دعي شغفكِ يقود خطواتكِ اليوم؛ الأيام الجميلة نصنعها بتفاصيلها الصغيرة.'],
-      [1, 'عشرون يوماً من النور! توقفي لحظة وتأملي كم أصبحتِ أقرب لأهدافكِ مما كنتِ عليه.'],
-      [3, 'الأيام العشرة الأخيرة من 2026 مساحة ذهبية لختام يليق بقلبكِ وطموحكِ.'],
-      [4, 'تأنّقي بالتركيز اليوم؛ إنجاز هادئ ومتقن يمنحكِ راحةً لا توصف في المساء.'],
-      [5, 'ارفقي بنفسكِ في أيام الضغط؛ خطوة واحدة صادقة اليوم كافية لإبقاء شعلتكِ متقدة.'],
-      [0, 'اكتبي ثلاثة أشياء ممتنة لوجودها في عام 2026؛ الامتنان يضاعف جمال النهايات.'],
-      [2, 'خمسة أيام فقط وتُطوى صفحة العام؛ اجعليها أياماً مليئة بالدفء والإنجاز والرضا.'],
-      [4, 'فخورة بكِ لأنكِ لم تتركي وعدكِ لنفسكِ؛ الثبات الهادئ هو أرقى أشكال القوة.'],
-      [3, 'اقترب خط النهاية، وما زال في وقتكِ متسع لصنع لحظة تفخرين بها طويلاً.'],
-      [1, 'يا لروعة ما وصلتِ إليه! عاداتكِ هذا الشهر أصبحت جسراً مزهراً نحو عام 2027.'],
-      [4, 'قبل اليوم الأخير: أغلقي ملفاتكِ بلطف، وافتحي قلبكِ لبداية عام يشبه أحلامكِ.'],
-      [1, 'أبدعتِ! أنهيتِ 2026 بشعلة دافئة لا تنطفئ. أهلاً بكِ في 2027 وأنتِ أكثر إشراقاً وثقة.'],
-    ];
-
-    function buildPrintableNotebookHTML(edition, startDay, remainingDays) {
-      const isYouth = edition === 'youth';
-      const sprites = isYouth ? S.youth : S.feminine;
-      const heroImg = isYouth ? S.hero : S.femHero;
-      const daysData = isYouth ? YOUTH_DAYS : FEM_DAYS;
-
-      const t = isYouth ? {
-        title: 'شعلة ديسمبر 2026',
-        sub: `دفتر التحدي اليومي — طابع العزيمة (${remainingDays} يوماً)`,
-        badge: 'EDITION 2026 • طابع العزيمة',
-        bg: '#ffffff', coverBg: '#06070B', coverText: '#F8FAFC', coverMuted: '#94A3B8',
-        primary: '#0B1120', accent: '#E11D48', accent2: '#2563EB',
-        surface: '#F4F7FB', border: '#CBD5E1', line: '#94A3B8', text: '#0F172A', muted: '#475569',
-        pledgeTitle: 'ميثاق تحدي December Flame',
-        pledgeText: `أتعهد أمام نفسي أن أستثمر الأيام الـ ${remainingDays} المتبقية من ديسمبر 2026 بأقصى تركيز وانضباط، دون أعذار أو تسويف، لأدخل عام 2027 بنسخة أقوى وأكثر التزاماً.`,
-        habits: ['إنجاز المهمة الأصعب (العمل العميق)', 'الالتزام بالصلاة والذكر', 'رياضة أو حركة يومية (30 دقيقة)', 'قراءة أو تعلّم مهارة جديدة', 'تقليل التشتت والهاتف'],
-        q1: 'أكبر إنجاز حققته اليوم:', q2: 'ما الذي سأحسّنه في الغد؟',
-        certTitle: 'شهادة إتمام تحدي December Flame 2026',
-        certMsg: 'أثبتّ أن الإرادة تُقاس بالاستمرار حتى اللحظة الأخيرة. أنهيتَ 2026 بشعلة متقدة واستعددتَ لعام 2027 بعقلية المنجزين.'
-      } : {
-        title: 'شعلة ديسمبر 2026',
-        sub: `دفتر التحدي اليومي — طابع الإشراقة (${remainingDays} يوماً)`,
-        badge: 'EDITION 2026 • طابع الإشراقة',
-        bg: '#FFFDFB', coverBg: '#3B0A20', coverText: '#FFF8F6', coverMuted: '#F5C2D1',
-        primary: '#881337', accent: '#DB2777', accent2: '#D97706',
-        surface: '#FFF5F7', border: '#F3CDD8', line: '#D8A4B5', text: '#311020', muted: '#734254',
-        pledgeTitle: 'عهد البداية الجميلة — December Flame',
-        pledgeText: `أعدُ نفسي أن أحتضن الأيام الـ ${remainingDays} المتبقية من ديسمبر 2026 بحب وتوازن ووضوح، لأزرع فيها عاداتٍ تُزهر معي في عام 2027 وأنا أكثر إشراقاً ورضا.`,
-        habits: ['لحظة صفاء وعبادة وامتنان', 'إنجاز خطوة نحو هدفي الأهم', 'عناية بصحتي وحركتي اليومية', 'قراءة صفحات مُلهمة أو تعلّم جديد', 'وقت هادئ لنفسي بعيداً عن الشاشات'],
-        q1: 'لحظة جميلة أو إنجاز أمتنّ له اليوم:', q2: 'رسالة لطيفة أو نية ليوم الغد:',
-        certTitle: 'شهادة إشراقة تحدي December Flame 2026',
-        certMsg: 'أثبتِّ أن الاستمرارية الهادئة تصنع أجمل التحولات. أنهيتِ 2026 بنورٍ لا ينطفئ، وأنتِ مستعدة لاستقبال 2027 بثقة وتألق.'
-      };
-
-      const trackerCells = [];
-      for (let d = startDay; d <= 31; d++) trackerCells.push(`<div class="t-cell">${d}</div>`);
-
-      const dailyPages = [];
-      for (let d = startDay; d <= 31; d++) {
-        const dt = new Date(2026, 11, d);
-        const wday = WEEKDAYS_AR[dt.getDay()];
-        const remAfter = 31 - d;
-        const remLbl = remAfter === 0 ? 'اليوم الأخير من 2026!' :
-                       remAfter === 1 ? 'متبقي يوم واحد على 2027' :
-                       remAfter === 2 ? 'متبقي يومان على 2027' :
-                       (remAfter <= 10 ? `متبقي ${remAfter} أيام على 2027` : `متبقي ${remAfter} يوماً على 2027`);
-        const [sIdx, quote] = daysData[d - 1];
-        const sUri = sprites[sIdx] || heroImg;
-        const habitsHtml = t.habits.map(h => `<div class="habit-row"><span class="chk-box"></span><span>${h}</span></div>`).join('');
-
-        dailyPages.push(`
-          <article class="day-entry">
-            <header class="day-top">
-              <div class="day-title-group">
-                <div class="day-num-badge">اليوم ${String(d).padStart(2, '0')}</div>
-                <div>
-                  <h2 class="day-date">${wday}، ${d} ديسمبر 2026</h2>
-                  <div class="day-sub">تحدي December Flame • ابقِ الشرارة متقدة</div>
-                </div>
-              </div>
-              <div class="rem-pill">${remLbl}</div>
-            </header>
-            <section class="block-box">
-              <div class="sec-label">أولوياتي الثلاث الأساسية اليوم</div>
-              <div class="priority-list">
-                <div class="priority-row"><span class="num-dot">1</span><span class="write-line"></span><span class="chk-box"></span></div>
-                <div class="priority-row"><span class="num-dot">2</span><span class="write-line"></span><span class="chk-box"></span></div>
-                <div class="priority-row"><span class="num-dot">3</span><span class="write-line"></span><span class="chk-box"></span></div>
-              </div>
-            </section>
-            <div class="two-col-grid">
-              <section class="block-box">
-                <div class="sec-label">عادات الشعلة اليومية</div>
-                <div class="habits-list">${habitsHtml}</div>
-              </section>
-              <section class="block-box">
-                <div class="sec-label">مؤشر الأداء والتركيز</div>
-                <div class="meter-group">
-                  <div class="meter-row"><span>التركيز</span><span class="dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></div>
-                  <div class="meter-row"><span>الالتزام</span><span class="dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></div>
-                  <div class="meter-row"><span>الطاقة</span><span class="dots"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span></span></div>
-                </div>
-                <div class="mini-note-lbl">ساعات الإنجاز العميق اليوم:</div>
-                <div class="write-line"></div>
-              </section>
-            </div>
-            <section class="block-box">
-              <div class="sec-label">مساحة التدوين والمراجعة المسائية</div>
-              <div class="prompt-q">${t.q1}</div>
-              <div class="write-line"></div>
-              <div class="write-line"></div>
-              <div class="prompt-q" style="margin-top:12px">${t.q2}</div>
-              <div class="write-line"></div>
-              <div class="write-line"></div>
-            </section>
-            <footer class="flame-footer">
-              <div class="flame-avatar-wrap"><img class="flame-avatar" src="${sUri}" alt="شخصية الشعلة"></div>
-              <div class="flame-quote-wrap">
-                <div class="quote-tag">شرارة اليوم ${String(d).padStart(2, '0')}</div>
-                <p class="quote-text">«${quote}»</p>
-              </div>
-            </footer>
-          </article>
-        `);
-      }
-
-      return `<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-      <title>December Flame 2026 — ${remainingDays} يوماً</title>
-      <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
-      <style>
-        :root { --bg:${t.bg}; --cover-bg:${t.coverBg}; --cover-text:${t.coverText}; --cover-muted:${t.coverMuted}; --primary:${t.primary}; --accent:${t.accent}; --accent2:${t.accent2}; --surface:${t.surface}; --border:${t.border}; --line:${t.line}; --text:${t.text}; --muted:${t.muted}; }
-        @page { size: A4 portrait; margin: 14mm 15mm; background: var(--bg); }
-        @page :first { margin: 0; background: var(--cover-bg); }
-        *, *::before, *::after { box-sizing: border-box; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-        body { margin: 0; font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif; font-size: 11pt; color: var(--text); background: #111827; }
-        .print-toolbar { position: sticky; top: 0; z-index: 99; background: #0B0F1A; color: #fff; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid rgba(255,255,255,0.14); }
-        .print-toolbar button { background: linear-gradient(90deg, ${t.accent}, ${t.accent2}); color: #fff; border: none; padding: 10px 20px; border-radius: 10px; font-family: inherit; font-weight: 700; font-size: 0.95rem; cursor: pointer; }
-        .doc-wrap { max-width: 210mm; margin: 20px auto; background: var(--bg); box-shadow: 0 20px 60px rgba(0,0,0,0.45); }
-        @media print { body { background: var(--bg); } .print-toolbar { display: none !important; } .doc-wrap { max-width: none; margin: 0; box-shadow: none; } }
-        .cover-page { width: 100%; min-height: 297mm; background: var(--cover-bg); color: var(--cover-text); padding: 24mm 20mm; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; page-break-after: always; break-after: page; }
-        .cover-top-bar { width: 100%; display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.18); padding-bottom: 10px; font-size: 10pt; color: var(--cover-muted); }
-        .cover-badge { padding: 6px 18px; border-radius: 999px; border: 1.5px solid var(--accent); font-weight: 700; font-size: 10.5pt; }
-        .cover-hero-img { width: 190px; height: 190px; object-fit: contain; margin: 12px 0; }
-        .cover-title { font-size: 36pt; font-weight: 700; margin: 0; }
-        .cover-sub { font-size: 13.5pt; color: var(--cover-muted); margin: 0; }
-        .cover-proverb { max-width: 155mm; padding: 16px 20px; border-radius: 12px; background: rgba(255,255,255,0.07); border-inline-start: 4px solid var(--accent); border-inline-end: 4px solid var(--accent2); font-size: 13pt; line-height: 1.7; }
-        .cover-owner { width: 100%; max-width: 140mm; margin-top: 14px; padding: 14px 18px; border-radius: 10px; border: 1px dashed rgba(255,255,255,0.3); text-align: right; color: var(--cover-muted); }
-        .contract-page, .day-entry, .closing-page { padding: 14mm 15mm; page-break-after: always; break-after: page; background: var(--bg); }
-        .closing-page { page-break-after: auto; break-after: auto; }
-        @media print { .contract-page, .day-entry, .closing-page { padding: 0; } }
-        .page-banner, .day-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 10px; margin-bottom: 14px; border-bottom: 2.5px solid var(--primary); }
-        .page-banner h1 { font-size: 19pt; color: var(--primary); margin: 0; }
-        .day-title-group { display: flex; align-items: center; gap: 12px; }
-        .day-num-badge { background: var(--primary); color: #fff; font-weight: 700; padding: 6px 14px; border-radius: 8px; border-bottom: 3px solid var(--accent); }
-        .day-date { font-size: 15pt; color: var(--primary); margin: 0; }
-        .day-sub { font-size: 9.5pt; color: var(--muted); }
-        .rem-pill { background: var(--surface); border: 1.5px solid var(--accent); color: var(--accent); font-size: 9.5pt; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
-        .pledge-card { background: var(--surface); border-inline-start: 5px solid var(--accent); border-radius: 8px; padding: 15px 18px; margin-bottom: 16px; }
-        .sig-row { display: flex; gap: 18px; margin-top: 12px; color: var(--muted); font-size: 10pt; }
-        .sig-field { flex: 1; border-bottom: 1px solid var(--line); padding-bottom: 4px; }
-        .block-box { background: #fff; border: 1.2px solid var(--border); border-radius: 10px; padding: 13px 16px; margin-bottom: 13px; }
-        .sec-label { font-size: 11.5pt; font-weight: 700; color: var(--primary); margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
-        .sec-label::before { content: ""; width: 5px; height: 15px; border-radius: 3px; background: var(--accent); }
-        .priority-list, .habits-list { display: flex; flex-direction: column; gap: 10px; }
-        .priority-row, .habit-row { display: flex; align-items: center; gap: 9px; }
-        .num-dot { width: 24px; height: 24px; border-radius: 50%; background: var(--accent2); color: #fff; font-size: 10pt; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .write-line { flex: 1; height: 24px; border-bottom: 1.2px solid var(--line); width: 100%; }
-        .chk-box { width: 18px; height: 18px; border: 1.8px solid var(--primary); border-radius: 4px; flex-shrink: 0; }
-        .two-col-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 13px; margin-bottom: 13px; }
-        .two-col-grid .block-box { margin-bottom: 0; }
-        .meter-group { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; }
-        .meter-row { display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
-        .dots { display: inline-flex; gap: 5px; }
-        .dots span { width: 22px; height: 22px; border-radius: 50%; border: 1.4px solid var(--border); display: inline-flex; align-items: center; justify-content: center; font-size: 9.5pt; color: var(--muted); }
-        .mini-note-lbl, .prompt-q { font-size: 10pt; font-weight: 700; color: var(--muted); }
-        .tracker-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
-        .t-cell { height: 28px; border: 1.5px solid var(--border); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--primary); }
-        .flame-footer { display: flex; align-items: center; gap: 15px; background: var(--surface); border: 1.5px solid var(--border); border-inline-start: 5px solid var(--accent); border-radius: 12px; padding: 12px 16px; margin-top: 12px; }
-        .flame-avatar-wrap { width: 80px; height: 80px; border-radius: 12px; background: #fff; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-        .flame-avatar { width: 70px; height: 70px; object-fit: contain; }
-        .quote-tag { font-size: 9.5pt; font-weight: 700; color: var(--accent); margin-bottom: 3px; }
-        .quote-text { font-size: 11.5pt; font-weight: 600; color: var(--primary); margin: 0; line-height: 1.6; }
-        .cert-inner { border: 2px solid var(--primary); border-radius: 14px; padding: 26px; text-align: center; background: var(--surface); }
-        .cert-img { width: 120px; height: 120px; object-fit: contain; margin: 10px auto; display: block; }
-      </style></head><body>
-      <div class="print-toolbar">
-        <span>دفتر تحدي December Flame 2026 جاهز (${remainingDays} يوماً متبقياً + الغلاف والميثاق والشهادة)</span>
-        <button type="button" onclick="window.print()">حفظ كـ PDF / طباعة 📥</button>
-      </div>
-      <div class="doc-wrap">
-        <section class="cover-page">
-          <div class="cover-top-bar"><span>ABIAD.ME / DECEMBER-FLAME</span><span>ديسمبر 2026</span></div>
-          <div class="cover-badge">${t.badge}</div>
-          <img class="cover-hero-img" src="${heroImg}" alt="شعلة ديسمبر">
-          <h1 class="cover-title">${t.title}</h1>
-          <p class="cover-sub">${t.sub}</p>
-          <div class="cover-proverb">«أفضل وقت لزراعة شجرة كان قبل عشرين عاماً، وثاني أفضل وقت هو الآن.»</div>
-          <div class="cover-owner">اسم صاحب الدفتر: ____________________________________</div>
-        </section>
-        <section class="contract-page">
-          <div class="page-banner"><h1>${t.pledgeTitle}</h1><span class="rem-pill">${remainingDays} يوماً للتحدي</span></div>
-          <div class="pledge-card"><p>${t.pledgeText}</p><div class="sig-row"><div class="sig-field">الاسم:</div><div class="sig-field">تاريخ البدء:</div><div class="sig-field">التوقيع:</div></div></div>
-          <div class="block-box"><div class="sec-label">أهدافي الثلاثة الكبرى قبل نهاية 2026</div><div class="priority-list"><div class="priority-row"><span class="num-dot">1</span><span class="write-line"></span></div><div class="priority-row"><span class="num-dot">2</span><span class="write-line"></span></div><div class="priority-row"><span class="num-dot">3</span><span class="write-line"></span></div></div></div>
-          <div class="block-box"><div class="sec-label">خريطة التزام الأيام المتبقية (لوّن كل يوم تُنجزه)</div><div class="tracker-grid">${trackerCells.join('')}</div></div>
-          <div class="block-box"><div class="sec-label">مكافأتي الخاصة عند إتمام التحدي في 31 ديسمبر</div><div class="write-line"></div><div class="write-line"></div></div>
-        </section>
-        ${dailyPages.join('')}
-        <section class="closing-page">
-          <div class="cert-inner">
-            <span class="rem-pill">31 ديسمبر 2026 • خط النهاية</span>
-            <h1 style="color:var(--primary);margin:14px 0 8px">${t.certTitle}</h1>
-            <img class="cert-img" src="${sprites[1] || heroImg}" alt="إتمام التحدي">
-            <p style="max-width:140mm;margin:0 auto 18px;line-height:1.8">${t.certMsg}</p>
-            <div class="sig-row"><div class="sig-field">اسم المنجز:</div><div class="sig-field">أيام الالتزام: &nbsp;&nbsp;&nbsp; / ${remainingDays}</div></div>
-          </div>
-        </section>
-      </div>
-      <script>window.addEventListener('load', () => setTimeout(() => window.print(), 450));<\/script>
-      </body></html>`;
     }
 
     async function downloadNotebook(edition) {
@@ -1138,86 +675,84 @@
       const { ended, startDay, remainingDays } = getChallengeDateInfo();
       const effStart = ended ? 1 : startDay;
       const effDays = ended ? 31 : remainingDays;
-      const fileSlug = edition === 'youth' ? 'Azima' : 'Ishraqa';
+      const fileSlug = edition === 'youth' ? 'Azima' : (edition === 'feminine' ? 'Ishraqa' : edition.toUpperCase());
 
       statusEl.textContent = `جاري تجهيز دفتر التحدي (${effDays} يوماً)...`;
 
       try {
-        if (window.PDFLib) {
-          const cachedBytes = await prefetchPdf(edition);
-          if (cachedBytes) {
-            const srcDoc = await window.PDFLib.PDFDocument.load(cachedBytes.slice(0));
-            const outDoc = await window.PDFLib.PDFDocument.create();
-            const indices = [0, 1];
-            for (let d = effStart; d <= 31; d++) indices.push(1 + d);
-            indices.push(33);
-            const copied = await outDoc.copyPages(srcDoc, indices);
-            copied.forEach(p => outDoc.addPage(p));
-            const outBytes = await outDoc.save();
-            const blob = new Blob([outBytes], { type: 'application/pdf' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `December-Flame-2026-${fileSlug}-${effDays}-Days.pdf`;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 4000);
-            statusEl.textContent = '';
-            closeModal();
-            showToast(`تم تحميل دفترك بنجاح (${effDays} يوماً)! 🔥`);
-            return;
-          }
+        const cachedBytes = await prefetchPdf(edition);
+        if (cachedBytes && window.PDFLib) {
+          const srcDoc = await window.PDFLib.PDFDocument.load(cachedBytes.slice(0));
+          const outDoc = await window.PDFLib.PDFDocument.create();
+          const indices = [0, 1];
+          for (let d = effStart; d <= 31; d++) indices.push(1 + d);
+          indices.push(33);
+          const copied = await outDoc.copyPages(srcDoc, indices);
+          copied.forEach(p => outDoc.addPage(p));
+          const outBytes = await outDoc.save();
+          const blob = new Blob([outBytes], { type: 'application/pdf' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `December-Flame-2026-${fileSlug}-${effDays}-Days.pdf`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          statusEl.textContent = '';
+          closeModal();
+          showToast(`تم تحميل دفترك بنجاح (${effDays} يوماً)! 🔥`);
+          return;
         }
+        if (cachedBytes) {
+          const blob = new Blob([cachedBytes], { type: 'application/pdf' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `December-Flame-2026-${fileSlug}.pdf`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          statusEl.textContent = '';
+          closeModal();
+          showToast('تم تحميل دفترك بنجاح! 🔥');
+          return;
+        }
+        statusEl.textContent = 'هذا التخصص قيد الرفع حالياً — جرّب طابع العزيمة أو الإشراقة أو أعد المحاولة بعد لحظة.';
       } catch (e) {
-        console.warn('PDF slice fallback to printable builder:', e);
-      }
-
-      const html = buildPrintableNotebookHTML(edition, effStart, effDays);
-      const win = window.open('', '_blank');
-      if (win) {
-        win.document.open();
-        win.document.write(html);
-        win.document.close();
-        statusEl.textContent = '';
-        closeModal();
-        showToast(`تم فتح دفترك المخصّص (${effDays} يوماً) — اختر "حفظ كـ PDF" 📥`);
-      } else {
-        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `December-Flame-2026-${fileSlug}-${effDays}-Days.html`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 4000);
-        statusEl.textContent = '';
-        closeModal();
-        showToast(`تم تنزيل الدفتر (${effDays} يوماً) — افتحه واضغط حفظ كـ PDF`);
+        statusEl.textContent = 'تعذّر تحميل الملف حالياً، جرّب مرة أخرى.';
       }
     }
 
     const modal = document.getElementById('download-modal');
     const openModalBtn = document.getElementById('btn-open-download');
     const closeModalBtn = document.getElementById('btn-close-modal');
+    const toggleMajorsBtn = document.getElementById('btn-toggle-majors');
+    const majorsDrawer = document.getElementById('majors-drawer');
 
     function openModal() {
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
-      prefetchBothPdfs();
+      prefetchPrimaryPdfs();
     }
     function closeModal() { modal.classList.remove('open'); document.body.style.overflow = ''; }
 
-    openModalBtn.addEventListener('mouseenter', prefetchBothPdfs, { once: true });
-    openModalBtn.addEventListener('touchstart', prefetchBothPdfs, { once: true, passive: true });
+    openModalBtn.addEventListener('mouseenter', prefetchPrimaryPdfs, { once: true });
+    openModalBtn.addEventListener('touchstart', prefetchPrimaryPdfs, { once: true, passive: true });
     openModalBtn.addEventListener('click', openModal);
     closeModalBtn.addEventListener('click', closeModal);
     modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
 
-    document.querySelectorAll('.edition-card').forEach(card => {
-      card.addEventListener('click', () => downloadNotebook(card.dataset.edition));
+    toggleMajorsBtn.addEventListener('click', () => {
+      const isOpen = majorsDrawer.classList.toggle('open');
+      toggleMajorsBtn.classList.toggle('open', isOpen);
+      toggleMajorsBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    document.querySelectorAll('[data-edition]').forEach(btn => {
+      btn.addEventListener('click', () => downloadNotebook(btn.dataset.edition));
     });
 
     const canvas = document.getElementById('embers-canvas');
