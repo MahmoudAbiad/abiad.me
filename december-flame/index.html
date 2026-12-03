@@ -513,7 +513,7 @@
         <button type="button" class="cta-btn btn-download" id="btn-open-download">
           <div class="cta-main">
             <span class="cta-label">تحميل دفتر التحدي 📥</span>
-            <span class="cta-sub">نسخة شبابية أو أنثوية قابلة للطباعة</span>
+            <span class="cta-sub">طابع العزيمة أو طابع الإشراقة — جاهز للطباعة</span>
           </div>
           <div class="days-badge-pill">
             <strong id="remaining-days-badge">--</strong>
@@ -547,7 +547,7 @@
         <article class="feat-card">
           <div class="feat-icon blue">🎨</div>
           <h3>طابعان مختلفان بالكامل</h3>
-          <p>اختر بين الطابع الشبابي الجريء (أسود × أحمر × أزرق) أو الطابع الأنثوي الدافئ (عنابي × وردي مخملي × ذهبي).</p>
+          <p>اختر بين طابع العزيمة الجريء (أسود × أحمر × أزرق) أو طابع الإشراقة الدافئ (عنابي × وردي مخملي × ذهبي).</p>
         </article>
         <article class="feat-card">
           <div class="feat-icon mix">✨</div>
@@ -575,27 +575,27 @@
 
       <div class="edition-grid">
         <button type="button" class="edition-card edition-youth" data-edition="youth">
-          <img id="preview-youth-img" class="edition-img" alt="شخصية النسخة الشبابية">
-          <h3 class="edition-title">الطابع الشبابي</h3>
+          <img id="preview-youth-img" class="edition-img" alt="شخصية طابع العزيمة">
+          <h3 class="edition-title">طابع العزيمة</h3>
           <p class="edition-desc">هوية الأسود والأحمر والأزرق، حزم وانضباط وحكم عملية مع تعبيرات الشعلة القوية.</p>
           <div class="swatch-row" aria-hidden="true">
             <span class="swatch" style="background:#06070B"></span>
             <span class="swatch" style="background:#FF1E3C"></span>
             <span class="swatch" style="background:#1D6BFF"></span>
           </div>
-          <span class="edition-cta">تحميل النسخة الشبابية</span>
+          <span class="edition-cta">تحميل طابع العزيمة</span>
         </button>
 
         <button type="button" class="edition-card edition-fem" data-edition="feminine">
-          <img id="preview-fem-img" class="edition-img" alt="شخصية النسخة الأنثوية">
-          <h3 class="edition-title">الطابع الأنثوي</h3>
+          <img id="preview-fem-img" class="edition-img" alt="شخصية طابع الإشراقة">
+          <h3 class="edition-title">طابع الإشراقة</h3>
           <p class="edition-desc">هوية العنابي والوردي المخملي والذهبي الدافئ، وحكم لطيفة ملهمة مع تعبيرات الشعلة المشرقة.</p>
           <div class="swatch-row" aria-hidden="true">
             <span class="swatch" style="background:#3B0A20"></span>
             <span class="swatch" style="background:#EC4899"></span>
             <span class="swatch" style="background:#F59E0B"></span>
           </div>
-          <span class="edition-cta">تحميل النسخة الأنثوية</span>
+          <span class="edition-cta">تحميل طابع الإشراقة</span>
         </button>
       </div>
 
@@ -798,6 +798,26 @@
       }
     });
 
+    // === Smart Background Prefetch for Master PDFs ===
+    const PDF_PATHS = {
+      youth: 'assets/December-Flame-2026-Youth.pdf',
+      feminine: 'assets/December-Flame-2026-Feminine.pdf',
+    };
+    const pdfCache = { youth: null, feminine: null };
+
+    function prefetchPdf(edition) {
+      if (pdfCache[edition]) return pdfCache[edition];
+      pdfCache[edition] = fetch(PDF_PATHS[edition])
+        .then(r => (r.ok ? r.arrayBuffer() : null))
+        .catch(() => null);
+      return pdfCache[edition];
+    }
+
+    function prefetchBothPdfs() {
+      prefetchPdf('youth');
+      prefetchPdf('feminine');
+    }
+
     const WEEKDAYS_AR = ['الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
 
     const YOUTH_DAYS = [
@@ -876,8 +896,8 @@
 
       const t = isYouth ? {
         title: 'شعلة ديسمبر 2026',
-        sub: `دفتر التحدي اليومي — النسخة الشبابية (${remainingDays} يوماً)`,
-        badge: 'EDITION 2026 • النسخة الشبابية',
+        sub: `دفتر التحدي اليومي — طابع العزيمة (${remainingDays} يوماً)`,
+        badge: 'EDITION 2026 • طابع العزيمة',
         bg: '#ffffff', coverBg: '#06070B', coverText: '#F8FAFC', coverMuted: '#94A3B8',
         primary: '#0B1120', accent: '#E11D48', accent2: '#2563EB',
         surface: '#F4F7FB', border: '#CBD5E1', line: '#94A3B8', text: '#0F172A', muted: '#475569',
@@ -889,8 +909,8 @@
         certMsg: 'أثبتّ أن الإرادة تُقاس بالاستمرار حتى اللحظة الأخيرة. أنهيتَ 2026 بشعلة متقدة واستعددتَ لعام 2027 بعقلية المنجزين.'
       } : {
         title: 'شعلة ديسمبر 2026',
-        sub: `دفتر التحدي اليومي — النسخة الأنثوية (${remainingDays} يوماً)`,
-        badge: 'EDITION 2026 • النسخة الأنثوية',
+        sub: `دفتر التحدي اليومي — طابع الإشراقة (${remainingDays} يوماً)`,
+        badge: 'EDITION 2026 • طابع الإشراقة',
         bg: '#FFFDFB', coverBg: '#3B0A20', coverText: '#FFF8F6', coverMuted: '#F5C2D1',
         primary: '#881337', accent: '#DB2777', accent2: '#D97706',
         surface: '#FFF5F7', border: '#F3CDD8', line: '#D8A4B5', text: '#311020', muted: '#734254',
@@ -1074,19 +1094,15 @@
       const { ended, startDay, remainingDays } = getChallengeDateInfo();
       const effStart = ended ? 1 : startDay;
       const effDays = ended ? 31 : remainingDays;
-
-      const pdfFile = edition === 'youth'
-        ? 'assets/December-Flame-2026-Youth.pdf'
-        : 'assets/December-Flame-2026-Feminine.pdf';
+      const fileSlug = edition === 'youth' ? 'Azima' : 'Ishraqa';
 
       statusEl.textContent = `جاري تجهيز دفتر التحدي (${effDays} يوماً)...`;
 
       try {
         if (window.PDFLib) {
-          const headRes = await fetch(pdfFile, { method: 'HEAD' });
-          if (headRes.ok) {
-            const bytes = await fetch(pdfFile).then(r => r.arrayBuffer());
-            const srcDoc = await window.PDFLib.PDFDocument.load(bytes);
+          const cachedBytes = await prefetchPdf(edition);
+          if (cachedBytes) {
+            const srcDoc = await window.PDFLib.PDFDocument.load(cachedBytes.slice(0));
             const outDoc = await window.PDFLib.PDFDocument.create();
             const indices = [0, 1];
             for (let d = effStart; d <= 31; d++) indices.push(1 + d);
@@ -1098,7 +1114,7 @@
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `December-Flame-2026-${edition === 'youth' ? 'Youth' : 'Feminine'}-${effDays}-Days.pdf`;
+            a.download = `December-Flame-2026-${fileSlug}-${effDays}-Days.pdf`;
             document.body.appendChild(a);
             a.click();
             a.remove();
@@ -1127,7 +1143,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `December-Flame-2026-${edition === 'youth' ? 'Youth' : 'Feminine'}-${effDays}-Days.html`;
+        a.download = `December-Flame-2026-${fileSlug}-${effDays}-Days.html`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -1142,9 +1158,15 @@
     const openModalBtn = document.getElementById('btn-open-download');
     const closeModalBtn = document.getElementById('btn-close-modal');
 
-    function openModal() { modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function openModal() {
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      prefetchBothPdfs();
+    }
     function closeModal() { modal.classList.remove('open'); document.body.style.overflow = ''; }
 
+    openModalBtn.addEventListener('mouseenter', prefetchBothPdfs, { once: true });
+    openModalBtn.addEventListener('touchstart', prefetchBothPdfs, { once: true, passive: true });
     openModalBtn.addEventListener('click', openModal);
     closeModalBtn.addEventListener('click', closeModal);
     modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
