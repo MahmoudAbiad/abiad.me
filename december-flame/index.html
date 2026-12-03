@@ -279,7 +279,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 16px;
-      margin: 0 auto 28px;
+      margin: 0 auto 16px;
     }
 
     .cta-btn {
@@ -294,6 +294,7 @@
       font-family: inherit;
       cursor: pointer;
       text-align: right;
+      text-decoration: none;
       transition: transform 0.2s ease, box-shadow 0.25s ease, border-color 0.2s ease, background 0.25s ease;
     }
     .cta-btn:active { transform: translateY(1px) scale(0.99); }
@@ -332,9 +333,41 @@
       box-shadow: 0 18px 44px rgba(29, 107, 255, 0.36);
     }
 
+    /* Third CTA: Study & Compete on Abiad Bot */
+    .bot-cta-wrap {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto 28px;
+    }
+    .btn-bot-compete {
+      width: 100%;
+      background: linear-gradient(125deg, rgba(255, 30, 60, 0.16) 0%, rgba(15, 23, 42, 0.95) 45%, rgba(29, 107, 255, 0.22) 100%);
+      border: 1.5px solid rgba(56, 189, 248, 0.38);
+      color: #FFFFFF;
+      box-shadow: 0 14px 38px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+    .btn-bot-compete:hover {
+      transform: translateY(-2px);
+      border-color: var(--blue-glow);
+      box-shadow: 0 18px 46px rgba(29, 107, 255, 0.28), 0 0 28px rgba(255, 30, 60, 0.18);
+    }
+    .bot-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 15px;
+      border-radius: 13px;
+      background: linear-gradient(90deg, var(--red), var(--blue));
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.86rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .cta-main { display: flex; flex-direction: column; gap: 3px; }
     .cta-label { font-size: 1.15rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-    .cta-sub { font-size: 0.82rem; color: rgba(255, 255, 255, 0.78); }
+    .cta-sub { font-size: 0.82rem; color: rgba(255, 255, 255, 0.78); line-height: 1.5; }
 
     .counter-pill {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -445,6 +478,9 @@
 
     @media (max-width: 720px) {
       .actions-wrap, .edition-grid, .features-grid { grid-template-columns: 1fr; }
+      .btn-bot-compete { flex-direction: column; align-items: stretch; text-align: center; }
+      .btn-bot-compete .cta-label { justify-content: center; }
+      .bot-badge-pill { justify-content: center; }
       .cd-grid { gap: 8px; }
       .hero-mascot-stage { width: 190px; height: 190px; }
       .hero-mascot { width: 162px; height: 162px; }
@@ -520,6 +556,16 @@
             <span>يوم متبقي</span>
           </div>
         </button>
+      </div>
+
+      <div class="bot-cta-wrap">
+        <a class="cta-btn btn-bot-compete" href="https://t.me/AbiadQuizMakerbot?start=dec_flame" target="_blank" rel="noopener">
+          <div class="cta-main">
+            <span class="cta-label">ادرس ونافس طلاباً آخرين على بوت أبيض ⚡</span>
+            <span class="cta-sub">غرفة دراسة حية مع مؤقت بومودورو، اختبارات ذكية، تذكير يومي، ولوحة الأوائل وشهادات ختام 2026</span>
+          </div>
+          <span class="bot-badge-pill">افتح البوت ←</span>
+        </a>
       </div>
 
       <section class="countdown-panel" aria-label="العد التنازلي لنهاية 2026">
@@ -798,7 +844,6 @@
       }
     });
 
-    // === Smart Background Prefetch for Master PDFs ===
     const PDF_PATHS = {
       youth: 'assets/December-Flame-2026-Youth.pdf',
       feminine: 'assets/December-Flame-2026-Feminine.pdf',
