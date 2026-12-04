@@ -91,6 +91,17 @@
     .brand-link:hover { border-color: var(--border); background: rgba(255,255,255,0.04); }
     .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, var(--red), var(--blue)); box-shadow: 0 0 12px var(--red); }
 
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+    .lang-toggle {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text); font-family: inherit; font-size: 0.84rem; font-weight: 700; cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+    .lang-toggle:hover { background: rgba(29, 107, 255, 0.18); border-color: var(--blue-glow); transform: translateY(-1px); }
+    html[dir="ltr"] .cta-btn, html[dir="ltr"] .feat-card { text-align: left; }
+    html[dir="ltr"] .proverb-text { font-family: Georgia, 'Times New Roman', serif; font-style: italic; }
+
     .event-pill {
       display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px;
       background: rgba(255, 30, 60, 0.1); border: 1px solid rgba(255, 30, 60, 0.34); color: #FDA4AF;
@@ -294,9 +305,12 @@
         <span class="brand-dot" aria-hidden="true"></span>
         <span>أبيض • abiad.me</span>
       </a>
-      <div class="event-pill" id="event-status-pill">
-        <span class="live-dot" aria-hidden="true"></span>
-        <span>حدث مؤقت • ينتهي مع 2026</span>
+      <div class="topbar-right">
+        <button type="button" class="lang-toggle" id="btn-lang-toggle" aria-label="Switch language">🌐 English</button>
+        <div class="event-pill" id="event-status-pill">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span id="event-pill-text">حدث مؤقت • ينتهي مع 2026</span>
+        </div>
       </div>
     </header>
 
@@ -469,6 +483,33 @@
     const SUPABASE_KEY = 'sb_publishable_Z-okbyoTJbyPeHcXzfRViA_isQCrQxf';
     const STORAGE_TOKEN_KEY = 'df2026_participant_token';
     const STORAGE_JOINED_KEY = 'df2026_is_joined';
+    let currentLang = 'ar';
+
+    /* GoatCounter: تتبع أحداث شعلة ديسمبر (زيارات، مشاركة، تحميل كل تخصص، وفتح البوت) */
+    function track(name, title) {
+      try {
+        if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+          window.goatcounter.count({ path: name, title: title || name, event: true });
+        }
+      } catch (_) {}
+    }
+
+    const EDITION_TITLES = {
+      youth: 'طابع العزيمة',
+      feminine: 'طابع الإشراقة',
+      'youth-en': 'Determination (EN)',
+      'feminine-en': 'Radiance (EN)',
+      med: 'الطب البشري',
+      dent: 'طب الأسنان',
+      pharm: 'الصيدلة',
+      eng: 'الهندسة',
+      cs: 'المعلوماتية والبرمجة',
+      law: 'الحقوق',
+      econ: 'الاقتصاد والأعمال',
+      sci: 'العلوم الأساسية',
+      arts: 'الآداب والتربية واللغات',
+      bac: 'البكالوريا',
+    };
 
     const FALLBACK_HERO = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="yg1" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#991B1B"/><stop offset="55%" stop-color="#FF1E3C"/><stop offset="100%" stop-color="#38BDF8"/></linearGradient></defs><ellipse cx="100" cy="182" rx="46" ry="8" fill="#1D6BFF" opacity="0.28"/><path d="M100 14 C122 44 156 62 152 114 C150 152 128 174 100 174 C72 174 50 152 48 114 C44 62 78 44 100 14 Z" fill="url(#yg1)" stroke="#0B0E17" stroke-width="5"/><circle cx="83" cy="126" r="7.5" fill="#FFFFFF"/><circle cx="117" cy="126" r="7.5" fill="#FFFFFF"/></svg>');
     const FALLBACK_FEM = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><linearGradient id="fg1" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#BE185D"/><stop offset="55%" stop-color="#FB7185"/><stop offset="100%" stop-color="#FDE68A"/></linearGradient></defs><path d="M100 18 C122 48 152 68 148 116 C146 152 126 172 100 172 C74 172 54 152 52 116 C48 68 78 48 100 18 Z" fill="url(#fg1)" stroke="#881337" stroke-width="4.5"/></svg>');
@@ -512,23 +553,26 @@
 
     function updateCountdown() {
       const { now, ended, remainingDays } = getChallengeDateInfo();
+      const isEn = currentLang === 'en';
       const badgeEl = document.getElementById('remaining-days-badge');
       const modalSub = document.getElementById('modal-subtitle');
       const todayLbl = document.getElementById('today-date-label');
 
       try {
-        todayLbl.textContent = new Intl.DateTimeFormat('ar-EG', {
+        todayLbl.textContent = new Intl.DateTimeFormat(isEn ? 'en-US' : 'ar-EG', {
           weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
         }).format(now);
-      } catch (_) { todayLbl.textContent = 'ديسمبر 2026'; }
+      } catch (_) { todayLbl.textContent = isEn ? 'December 2026' : 'ديسمبر 2026'; }
 
       if (ended) {
         ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => document.getElementById(id).textContent = '00');
         document.getElementById('month-progress').style.width = '100%';
         document.getElementById('ended-banner').style.display = 'block';
-        document.getElementById('event-status-pill').innerHTML = '<span>انتهى الحدث • 2026</span>';
+        document.getElementById('event-status-pill').innerHTML = isEn ? '<span>Event Ended • 2026</span>' : '<span>انتهى الحدث • 2026</span>';
         badgeEl.textContent = '31';
-        modalSub.textContent = 'انتهى عام 2026 — يمكنك تحميل النسخة التذكارية الكاملة (31 يوماً).';
+        modalSub.textContent = isEn
+          ? '2026 has ended — you can still download the full 31-day keepsake edition.'
+          : 'انتهى عام 2026 — يمكنك تحميل النسخة التذكارية الكاملة (31 يوماً).';
         return;
       }
 
@@ -541,7 +585,9 @@
       const pct = Math.min(100, Math.max(3, ((31 - remainingDays + 1) / 31) * 100));
       document.getElementById('month-progress').style.width = pct.toFixed(1) + '%';
       badgeEl.textContent = String(remainingDays);
-      modalSub.textContent = `دفترك اليوم سيُجهَّز تلقائياً بحجم ${remainingDays} يوماً متبقياً حتى 31 ديسمبر 2026.`;
+      modalSub.textContent = isEn
+        ? `Your notebook today will be customized automatically for the ${remainingDays} days left until Dec 31, 2026.`
+        : `دفترك اليوم سيُجهَّز تلقائياً بحجم ${remainingDays} يوماً متبقياً حتى 31 ديسمبر 2026.`;
     }
     updateCountdown();
     setInterval(updateCountdown, 1000);
@@ -585,6 +631,7 @@
     let isBusy = false;
 
     function renderJoinState(countVal) {
+      const isEn = currentLang === 'en';
       if (typeof countVal === 'number' && !Number.isNaN(countVal)) {
         countEl.textContent = countVal.toLocaleString('en-US');
         countEl.classList.remove('pop');
@@ -594,12 +641,12 @@
       }
       if (isJoined) {
         btnJoin.classList.add('is-joined');
-        joinLabel.textContent = 'أنت مشارك ✓';
-        joinSub.textContent = 'اضغط مرة أخرى إن أردت الانسحاب';
+        joinLabel.textContent = isEn ? "You're In ✓" : 'أنت مشارك ✓';
+        joinSub.textContent = isEn ? 'Tap again if you want to leave' : 'اضغط مرة أخرى إن أردت الانسحاب';
       } else {
         btnJoin.classList.remove('is-joined');
-        joinLabel.textContent = 'أنا مشارك 🔥';
-        joinSub.textContent = 'اضغط لتسجيل مشاركتك في التحدي';
+        joinLabel.textContent = isEn ? "I'm In 🔥" : 'أنا مشارك 🔥';
+        joinSub.textContent = isEn ? 'Tap to register your commitment' : 'اضغط لتسجيل مشاركتك في التحدي';
       }
     }
     renderJoinState();
@@ -617,6 +664,7 @@
       if (isBusy) return;
       isBusy = true;
       btnJoin.disabled = true;
+      const isEn = currentLang === 'en';
       const token = getOrCreateToken();
       try {
         if (!isJoined) {
@@ -624,16 +672,18 @@
           isJoined = true;
           safeSet(STORAGE_JOINED_KEY, '1');
           renderJoinState(Number(newCount));
-          showToast('أهلاً بك في شعلة ديسمبر! 🔥 التحدي بدأ الآن');
+          track('dec-flame/join', 'شعلة ديسمبر: تسجيل مشاركة');
+          showToast(isEn ? 'Welcome to December Flame! 🔥 Your challenge starts now' : 'أهلاً بك في شعلة ديسمبر! 🔥 التحدي بدأ الآن');
         } else {
           const newCount = await rpcCall('december_flame_leave', { p_token: token });
           isJoined = false;
           safeRemove(STORAGE_JOINED_KEY);
           renderJoinState(Number(newCount));
-          showToast('تم تسجيل انسحابك من التحدي. يمكنك العودة في أي وقت.');
+          track('dec-flame/leave', 'شعلة ديسمبر: انسحاب من التحدي');
+          showToast(isEn ? 'You left the challenge. You can rejoin anytime.' : 'تم تسجيل انسحابك من التحدي. يمكنك العودة في أي وقت.');
         }
       } catch (err) {
-        showToast('تعذّر الاتصال بالخادم حالياً، جرّب مرة أخرى.');
+        showToast(isEn ? 'Connection error, please try again.' : 'تعذّر الاتصال بالخادم حالياً، جرّب مرة أخرى.');
       } finally {
         isBusy = false;
         btnJoin.disabled = false;
@@ -641,18 +691,20 @@
     });
 
     const PDF_PATHS = {
-      youth: 'assets/December-Flame-2026-Youth.pdf?v=2',
-      feminine: 'assets/December-Flame-2026-Feminine.pdf?v=2',
-      med: 'assets/December-Flame-2026-med.pdf?v=3',
-      dent: 'assets/December-Flame-2026-dent.pdf?v=3',
-      pharm: 'assets/December-Flame-2026-pharm.pdf?v=3',
-      eng: 'assets/December-Flame-2026-eng.pdf?v=3',
-      cs: 'assets/December-Flame-2026-cs.pdf?v=3',
-      law: 'assets/December-Flame-2026-law.pdf?v=3',
-      econ: 'assets/December-Flame-2026-econ.pdf?v=3',
-      sci: 'assets/December-Flame-2026-sci.pdf?v=3',
-      arts: 'assets/December-Flame-2026-arts.pdf?v=3',
-      bac: 'assets/December-Flame-2026-bac.pdf?v=3',
+      youth: 'assets/December-Flame-2026-Youth.pdf?v=4',
+      feminine: 'assets/December-Flame-2026-Feminine.pdf?v=4',
+      'youth-en': 'assets/December-Flame-2026-Youth-EN.pdf?v=4',
+      'feminine-en': 'assets/December-Flame-2026-Feminine-EN.pdf?v=4',
+      med: 'assets/December-Flame-2026-med.pdf?v=4',
+      dent: 'assets/December-Flame-2026-dent.pdf?v=4',
+      pharm: 'assets/December-Flame-2026-pharm.pdf?v=4',
+      eng: 'assets/December-Flame-2026-eng.pdf?v=4',
+      cs: 'assets/December-Flame-2026-cs.pdf?v=4',
+      law: 'assets/December-Flame-2026-law.pdf?v=4',
+      econ: 'assets/December-Flame-2026-econ.pdf?v=4',
+      sci: 'assets/December-Flame-2026-sci.pdf?v=4',
+      arts: 'assets/December-Flame-2026-arts.pdf?v=4',
+      bac: 'assets/December-Flame-2026-bac.pdf?v=4',
     };
     const pdfCache = {};
 
@@ -666,21 +718,33 @@
     }
 
     function prefetchPrimaryPdfs() {
-      prefetchPdf('youth');
-      prefetchPdf('feminine');
+      if (currentLang === 'en') {
+        prefetchPdf('youth-en');
+        prefetchPdf('feminine-en');
+      } else {
+        prefetchPdf('youth');
+        prefetchPdf('feminine');
+      }
     }
 
     async function downloadNotebook(edition) {
       const statusEl = document.getElementById('modal-status');
+      const isEn = currentLang === 'en';
+      const resolvedEdition = (isEn && (edition === 'youth' || edition === 'feminine')) ? (edition + '-en') : edition;
       const { ended, startDay, remainingDays } = getChallengeDateInfo();
       const effStart = ended ? 1 : startDay;
       const effDays = ended ? 31 : remainingDays;
-      const fileSlug = edition === 'youth' ? 'Azima' : (edition === 'feminine' ? 'Ishraqa' : edition.toUpperCase());
+      const fileSlug = resolvedEdition === 'youth' ? 'Azima'
+        : (resolvedEdition === 'feminine' ? 'Ishraqa'
+        : (resolvedEdition === 'youth-en' ? 'Determination-EN'
+        : (resolvedEdition === 'feminine-en' ? 'Radiance-EN' : resolvedEdition.toUpperCase())));
 
-      statusEl.textContent = `جاري تجهيز دفتر التحدي (${effDays} يوماً)...`;
+      statusEl.textContent = isEn
+        ? `Preparing your notebook (${effDays} days)...`
+        : `جاري تجهيز دفتر التحدي (${effDays} يوماً)...`;
 
       try {
-        const cachedBytes = await prefetchPdf(edition);
+        const cachedBytes = await prefetchPdf(resolvedEdition);
         if (cachedBytes && window.PDFLib) {
           const srcDoc = await window.PDFLib.PDFDocument.load(cachedBytes.slice(0));
           const outDoc = await window.PDFLib.PDFDocument.create();
@@ -701,7 +765,8 @@
           setTimeout(() => URL.revokeObjectURL(url), 4000);
           statusEl.textContent = '';
           closeModal();
-          showToast(`تم تحميل دفترك بنجاح (${effDays} يوماً)! 🔥`);
+          track('dec-flame/download-' + resolvedEdition, 'شعلة ديسمبر: تحميل دفتر (' + (EDITION_TITLES[resolvedEdition] || resolvedEdition) + ')');
+          showToast(isEn ? `Notebook downloaded (${effDays} days)! 🔥` : `تم تحميل دفترك بنجاح (${effDays} يوماً)! 🔥`);
           return;
         }
         if (cachedBytes) {
@@ -716,12 +781,15 @@
           setTimeout(() => URL.revokeObjectURL(url), 4000);
           statusEl.textContent = '';
           closeModal();
-          showToast('تم تحميل دفترك بنجاح! 🔥');
+          track('dec-flame/download-' + resolvedEdition, 'شعلة ديسمبر: تحميل دفتر (' + (EDITION_TITLES[resolvedEdition] || resolvedEdition) + ')');
+          showToast(isEn ? 'Notebook downloaded! 🔥' : 'تم تحميل دفترك بنجاح! 🔥');
           return;
         }
-        statusEl.textContent = 'هذا التخصص قيد الرفع حالياً — جرّب طابع العزيمة أو الإشراقة أو أعد المحاولة بعد لحظة.';
+        statusEl.textContent = isEn
+          ? 'This edition is currently uploading — please try again in a moment.'
+          : 'هذا التخصص قيد الرفع حالياً — جرّب طابع العزيمة أو الإشراقة أو أعد المحاولة بعد لحظة.';
       } catch (e) {
-        statusEl.textContent = 'تعذّر تحميل الملف حالياً، جرّب مرة أخرى.';
+        statusEl.textContent = isEn ? 'Could not download file right now, please try again.' : 'تعذّر تحميل الملف حالياً، جرّب مرة أخرى.';
       }
     }
 
@@ -735,6 +803,7 @@
       modal.classList.add('open');
       document.body.style.overflow = 'hidden';
       prefetchPrimaryPdfs();
+      track('dec-flame/open-download-modal', 'شعلة ديسمبر: فتح نافذة تحميل الدفاتر');
     }
     function closeModal() { modal.classList.remove('open'); document.body.style.overflow = ''; }
 
@@ -749,7 +818,13 @@
       const isOpen = majorsDrawer.classList.toggle('open');
       toggleMajorsBtn.classList.toggle('open', isOpen);
       toggleMajorsBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      if (isOpen) track('dec-flame/expand-majors', 'شعلة ديسمبر: فتح قائمة التخصصات الجامعية');
     });
+
+    const botBtn = document.querySelector('.btn-bot-compete');
+    if (botBtn) {
+      botBtn.addEventListener('click', () => track('dec-flame/open-bot', 'شعلة ديسمبر: فتح بوت أبيض على تيليجرام'));
+    }
 
     document.querySelectorAll('[data-edition]').forEach(btn => {
       btn.addEventListener('click', () => downloadNotebook(btn.dataset.edition));
@@ -788,7 +863,191 @@
       }
       requestAnimationFrame(tick);
     }
+
+    /* ---------- AR / EN Instant Language Switcher ---------- */
+    const LANG_KEY = 'df2026_lang';
+    const I18N = {
+      ar: {
+        docTitle: 'December Flame 2026 — شعلة ديسمبر | أبيض',
+        toggleBtn: '🌐 English',
+        brandText: 'أبيض • abiad.me',
+        eventPillLive: 'حدث مؤقت • ينتهي مع 2026',
+        heroTitle: 'أشعل <span class="accent-red">آخر أيام</span> <span class="accent-blue">2026</span>',
+        heroLead: 'لا تنتظر بداية العام الجديد لتبدأ التغيير. انضم لتحدي <strong>شعلة ديسمبر</strong>، ثبّت التزامك مع المشاركين، وحمّل دفتر التحدي المصمّم تلقائياً على مقاس الأيام المتبقية حتى نهاية الشهر.',
+        proverbText: '«أفضل وقت لزراعة شجرة كان قبل عشرين عاماً، وثاني أفضل وقت هو الآن.»',
+        proverbCaption: 'حكمة صينية خالدة • ازرع شجرتك اليوم قبل طيّ صفحة 2026',
+        endedBanner: 'انتهى حدث December Flame 2026 مع ختام العام. شكراً لكل من أبقى شعلته متقدة حتى اللحظة الأخيرة!',
+        counterUnit: 'مشارك الآن',
+        dlLabel: 'تحميل دفتر التحدي 📥',
+        dlSub: 'طابع العزيمة، الإشراقة، أو حسب تخصصك',
+        daysUnit: 'يوم متبقي',
+        botLabel: 'ادرس ونافس طلاباً آخرين على بوت أبيض ⚡',
+        botSub: 'غرفة دراسة حية مع مؤقت بومودورو، اختبارات ذكية، تذكير يومي، ولوحة الأوائل وشهادات ختام 2026',
+        botBadge: 'افتح البوت ←',
+        cdHeader: 'الوقت المتبقي حتى نهاية <strong>2026</strong>',
+        cdLabels: ['يوم', 'ساعة', 'دقيقة', 'ثانية'],
+        featTitles: ['بحجم الأيام المتبقية تماماً', 'طوابع عامة وتخصصات جامعية', 'شخصية وحكمة في كل يوم'],
+        featDescs: [
+          'يتكيّف دفتر التحدي تلقائياً مع تاريخ تحميلك؛ إذا بقي 15 يوماً لنهاية الشهر ستحصل على دفتر بـ 15 يوماً بالضبط.',
+          'اختر بين طابع العزيمة أو الإشراقة، أو افتح «المزيد» لتحميل دفتر ملوّن بالكامل باسم وشخصية تخصصك الجامعي.',
+          'أسفل كل صفحة يوم ستجد شخصية الشعلة بتعبير مختلف وحكمة مخصّصة ترافقك وتبقي حماسك متقداً حتى 31 ديسمبر.',
+        ],
+        footerLeft: 'December Flame 2026 — مبادرة مؤقتة على <a href="/">abiad.me</a>',
+        footerBack: 'العودة إلى الموقع الرئيسي ←',
+        modalTitle: 'اختر طابع دفتر التحدي',
+        youthTitle: 'طابع العزيمة',
+        youthDesc: 'هوية الأسود والأحمر والأزرق، حزم وانضباط وحكم عملية مع تعبيرات الشعلة القوية.',
+        youthCta: 'تحميل طابع العزيمة',
+        femTitle: 'طابع الإشراقة',
+        femDesc: 'هوية العنابي والوردي المخملي والذهبي الدافئ، وحكم لطيفة ملهمة مع تعبيرات الشعلة المشرقة.',
+        femCta: 'تحميل طابع الإشراقة',
+      },
+      en: {
+        docTitle: 'December Flame 2026 — Year-End Study Challenge | Abiad',
+        toggleBtn: '🌐 عربي',
+        brandText: 'Abiad • abiad.me',
+        eventPillLive: 'Limited Event • Ends with 2026',
+        heroTitle: 'Ignite the <span class="accent-red">Final Days</span> of <span class="accent-blue">2026</span>',
+        heroLead: "Don't wait for January 1st to start changing. Join the <strong>December Flame</strong> challenge, lock in your commitment, and download a daily notebook automatically sized to the exact days left in December.",
+        proverbText: '“The best time to plant a tree was 20 years ago. The second best time is now.”',
+        proverbCaption: 'Timeless Proverb • Plant your tree today before turning the page on 2026',
+        endedBanner: 'December Flame 2026 has concluded with the end of the year. Thank you to everyone who kept their flame burning!',
+        counterUnit: 'joined now',
+        dlLabel: 'Download Challenge Notebook 📥',
+        dlSub: 'Determination or Radiance edition — PDF ready to print',
+        daysUnit: 'days left',
+        botLabel: 'Study & Compete on Abiad Telegram Bot ⚡',
+        botSub: 'Live study room with Pomodoro timer, smart quizzes, daily reminders, leaderboard & 2026 certificates',
+        botBadge: 'Open Bot →',
+        cdHeader: 'Time Remaining Until End of <strong>2026</strong>',
+        cdLabels: ['Days', 'Hours', 'Mins', 'Secs'],
+        featTitles: ['Sized to Remaining Days', 'Two Signature Editions', 'Daily Mascot & Spark'],
+        featDescs: [
+          'Your notebook automatically adapts to today’s date—if 15 days remain in December, you get an exact 15-day notebook.',
+          'Pick between Determination (dark neon) or Radiance (warm rose & gold), complete with a landscape completion certificate.',
+          'Every daily page ends with a rotating Flame mascot and a fresh motivational spark to keep your momentum alive.',
+        ],
+        footerLeft: 'December Flame 2026 — A seasonal initiative on <a href="/en/">abiad.me</a>',
+        footerBack: '← Back to Main Site',
+        modalTitle: 'Choose Your Notebook Edition',
+        youthTitle: 'Determination Edition',
+        youthDesc: 'Dark neon red & blue theme — built for focus, discipline, and momentum.',
+        youthCta: 'Download Determination (EN)',
+        femTitle: 'Radiance Edition',
+        femDesc: 'Warm rose & gold theme — calm clarity, balance, and daily inspiration.',
+        femCta: 'Download Radiance (EN)',
+      },
+    };
+
+    function applyLanguage(lang, userClicked) {
+      currentLang = (lang === 'en') ? 'en' : 'ar';
+      const t = I18N[currentLang];
+      const isEn = currentLang === 'en';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = isEn ? 'ltr' : 'rtl';
+      document.title = t.docTitle;
+      safeSet(LANG_KEY, currentLang);
+
+      const q = (sel) => document.querySelector(sel);
+      const langBtn = document.getElementById('btn-lang-toggle');
+      if (langBtn) langBtn.textContent = t.toggleBtn;
+      const brandSpan = q('.brand-link span:last-child');
+      if (brandSpan) brandSpan.textContent = t.brandText;
+      const pillText = document.getElementById('event-pill-text');
+      if (pillText) pillText.textContent = t.eventPillLive;
+      const hTitle = q('.hero-title');
+      if (hTitle) hTitle.innerHTML = t.heroTitle;
+      const hLead = q('.hero-lead');
+      if (hLead) hLead.innerHTML = t.heroLead;
+      const provT = q('.proverb-text');
+      if (provT) provT.textContent = t.proverbText;
+      const provC = q('.proverb-caption');
+      if (provC) provC.textContent = t.proverbCaption;
+      const endedB = document.getElementById('ended-banner');
+      if (endedB) endedB.textContent = t.endedBanner;
+
+      renderJoinState();
+      updateCountdown();
+
+      const cUnit = q('.counter-unit');
+      if (cUnit) cUnit.textContent = t.counterUnit;
+      const dlLbl = q('#btn-open-download .cta-label');
+      if (dlLbl) dlLbl.textContent = t.dlLabel;
+      const dlSub = q('#btn-open-download .cta-sub');
+      if (dlSub) dlSub.textContent = t.dlSub;
+      const dUnit = q('.days-badge-pill span');
+      if (dUnit) dUnit.textContent = t.daysUnit;
+
+      const bLbl = q('.btn-bot-compete .cta-label');
+      if (bLbl) bLbl.textContent = t.botLabel;
+      const bSub = q('.btn-bot-compete .cta-sub');
+      if (bSub) bSub.textContent = t.botSub;
+      const bBadge = q('.bot-badge-pill');
+      if (bBadge) bBadge.textContent = t.botBadge;
+
+      const cdH = q('.cd-header span:first-child');
+      if (cdH) cdH.innerHTML = t.cdHeader;
+      document.querySelectorAll('.cd-lbl').forEach((el, idx) => {
+        if (t.cdLabels[idx]) el.textContent = t.cdLabels[idx];
+      });
+
+      document.querySelectorAll('.feat-card h3').forEach((el, idx) => {
+        if (t.featTitles[idx]) el.textContent = t.featTitles[idx];
+      });
+      document.querySelectorAll('.feat-card p').forEach((el, idx) => {
+        if (t.featDescs[idx]) el.textContent = t.featDescs[idx];
+      });
+
+      const fLeft = q('.site-footer span');
+      if (fLeft) fLeft.innerHTML = t.footerLeft;
+      const fBack = q('.site-footer > a');
+      if (fBack) {
+        fBack.textContent = t.footerBack;
+        fBack.setAttribute('href', isEn ? '/en/' : '/');
+      }
+
+      const mTitle = document.getElementById('modal-title');
+      if (mTitle) mTitle.textContent = t.modalTitle;
+
+      const yCard = q('.edition-youth');
+      if (yCard) {
+        yCard.querySelector('.edition-title').textContent = t.youthTitle;
+        yCard.querySelector('.edition-desc').textContent = t.youthDesc;
+        yCard.querySelector('.edition-cta').textContent = t.youthCta;
+      }
+      const fCard = q('.edition-fem');
+      if (fCard) {
+        fCard.querySelector('.edition-title').textContent = t.femTitle;
+        fCard.querySelector('.edition-desc').textContent = t.femDesc;
+        fCard.querySelector('.edition-cta').textContent = t.femCta;
+      }
+
+      // Hide Arabic-only university majors drawer in EN mode
+      if (toggleMajorsBtn) toggleMajorsBtn.style.display = isEn ? 'none' : 'flex';
+      if (majorsDrawer && isEn) {
+        majorsDrawer.classList.remove('open');
+        if (toggleMajorsBtn) toggleMajorsBtn.classList.remove('open');
+      }
+
+      if (userClicked) {
+        track('dec-flame/lang-' + currentLang, isEn ? 'شعلة ديسمبر: التبديل إلى الإنجليزية' : 'شعلة ديسمبر: التبديل إلى العربية');
+      }
+    }
+
+    const langToggleBtn = document.getElementById('btn-lang-toggle');
+    if (langToggleBtn) {
+      langToggleBtn.addEventListener('click', () => {
+        applyLanguage(currentLang === 'ar' ? 'en' : 'ar', true);
+      });
+    }
+
+    // Initialize language from URL (?lang=en) or saved preference
+    const urlLang = new URLSearchParams(window.location.search).get('lang');
+    const initLang = (urlLang === 'en' || urlLang === 'ar') ? urlLang : (safeGet(LANG_KEY) || 'ar');
+    if (initLang === 'en') applyLanguage('en', false);
+
   })();
   </script>
+  <script data-goatcounter="https://abiad.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
